@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio & Arbeitsproben — Yehor Stiahin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #F5F2EB;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3EFE6;
+      --text-main: #1C1C1A;
+      --text-muted: #5C5B57;
+      --border-color: #E6E1D6;
+      --primary: #183A32;
+      --primary-light: #224F44;
+      --accent: #A0523B;
+      --accent-soft: #E5A488;
+    }
+
+    body.dark-theme {
+      --bg-page: #131514;
+      --bg-card: #1D201F;
+      --bg-subtle: #272B29;
+      --text-main: #F3F2EE;
+      --text-muted: #A6A59E;
+      --border-color: #2E3230;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.2s ease;
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      transition: background-color 0.25s ease;
+    }
+
+    .hero-card {
+      background-color: var(--primary);
+      transition: background-color 0.25s ease;
+    }
+
+    .accent-label {
+      color: var(--accent);
+      letter-spacing: 0.12em;
+    }
+
+    .hero-accent-label {
+      color: var(--accent-soft);
+      letter-spacing: 0.12em;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-light);
+    }
+
+    body.edit-mode [contenteditable="true"] {
+      outline: 1.5px dashed rgba(160, 82, 59, 0.8);
+      outline-offset: 3px;
+      border-radius: 6px;
+      background-color: rgba(160, 82, 59, 0.06);
+      cursor: text;
+    }
+    body.edit-mode .hero-card [contenteditable="true"] {
+      outline: 1.5px dashed rgba(255, 255, 255, 0.65);
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        color: #111111 !important;
+      }
+      header, .no-print {
+        display: none !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .surface-card, .hero-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+        margin-bottom: 16px !important;
+      }
+      .hero-card {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#A0523B]/20">
+
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[var(--bg-page)]/90 border-b border-[var(--border-color)]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-2.5 sm:h-16 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold text-sm shadow-sm shrink-0" style="background-color: var(--primary);">
+          P
+        </div>
+        <span id="ui_brandTitle" class="font-bold text-xs sm:text-sm tracking-wider uppercase">PORTFOLIO & ARBEITSPROBEN</span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap justify-end">
+        <span id="saveStatus" class="hidden md:inline text-xs text-[var(--text-muted)] mr-1">Gespeichert</span>
+
+        <div class="surface-card rounded-full p-0.5 flex items-center shadow-xs" role="tablist" aria-label="Sprachauswahl">
+          <button type="button" data-lang="de" class="lang-tab px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer btn-primary">DE</button>
+          <button type="button" data-lang="en" class="lang-tab px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-main)]">EN</button>
+          <button type="button" data-lang="ua" class="lang-tab px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-main)]">UA</button>
+          <button type="button" data-lang="ru" class="lang-tab px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-main)]">RU</button>
+        </div>
+
+        <button id="themeBtn" type="button" class="px-3.5 py-2 rounded-full text-xs font-medium surface-card hover:opacity-85 flex items-center gap-1.5 shadow-xs cursor-pointer">
+          <span class="w-3 h-3 rounded-full border border-current inline-block overflow-hidden relative">
+            <span class="absolute inset-y-0 left-0 w-1/2 bg-current"></span>
+          </span>
+          <span id="ui_themeBtn">Design</span>
+        </button>
+
+        <button id="editBtn" type="button" class="px-3.5 py-2 rounded-full text-xs font-medium surface-card hover:opacity-85 flex items-center gap-1.5 shadow-xs cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+          </svg>
+          <span id="editBtnText">Bearbeiten</span>
+        </button>
+
+        <button id="printBtn" type="button" class="px-4 py-2 rounded-full text-xs font-medium btn-primary flex items-center gap-1.5 shadow-sm cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          <span id="ui_printBtn">PDF / Drucken</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1200px] mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-7">
+
+    <section class="hero-card rounded-[28px] p-7 sm:p-10 text-white relative overflow-hidden shadow-sm">
+      <div class="pointer-events-none absolute -right-16 -top-20 w-[380px] h-[380px] rounded-full border-[28px] border-white/[0.04]"></div>
+      <div class="pointer-events-none absolute right-6 -top-10 w-[260px] h-[260px] rounded-full border-[20px] border-white/[0.03]"></div>
+
+      <div class="relative z-10 max-w-3xl">
+        <div data-key="hero_kicker" class="editable-field text-[11px] font-bold uppercase hero-accent-label mb-3">
+          PORTFOLIO · PRAXISBEISPIELE & KOMPETENZEN
+        </div>
+
+        <h1 data-key="hero_title" class="editable-field font-serif-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-4">
+          Yehor Stiahin
+        </h1>
+
+        <p data-key="hero_subtitle" class="editable-field text-base sm:text-lg text-white/85 leading-relaxed">
+          Juristische Genauigkeit (15 Jahre Praxis) kombiniert mit deutscher Büroorganisation, Personalverwaltung, Lohn- und Gehaltsabrechnung sowie strukturierter Qualitätssicherung (QA).
+        </p>
+      </div>
+
+      <div class="relative z-10 border-t border-white/15 mt-8 pt-5 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-[13px] text-white/85">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <span>↗ <span data-key="hero_loc" class="editable-field">Hanau, Hessen · Deutschland</span></span>
+          <a id="pfEmailLink" href="mailto:lawyer1605@outlook.com" class="underline decoration-white/40 hover:decoration-white text-white">↗ <span data-key="hero_email" class="editable-field">lawyer1605@outlook.com</span></a>
+          <a id="pfLinkedinLink" href="https://www.linkedin.com/in/yehor-stiahin-7018862a8" target="_blank" rel="noopener noreferrer" class="underline decoration-white/40 hover:decoration-white text-white">↗ <span data-key="hero_link" class="editable-field">https://www.linkedin.com/in/yehor-stiahin-7018862a8</span></a>
+          <a href="./CV_yehor_stiahin_updated_7_3.html#lang=de" id="ui_backToResume" class="underline decoration-white/40 hover:decoration-white font-medium text-white">
+            Zum Lebenslauf (CV) ↗
+          </a>
+          <a href="./visitenkarte_yehor_stiahin_updated_8_3.html#lang=de" id="ui_backToCard" class="underline decoration-white/40 hover:decoration-white font-medium text-white">
+            Visitenkarte ↗
+          </a>
+        </div>
+
+        <div class="inline-flex items-center gap-2 font-medium text-white">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
+          <span data-key="hero_availability" class="editable-field">Verfügbar für Büro- & Hybrid-Positionen</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <div id="ui_casesKicker" class="text-[11px] font-bold uppercase accent-label mb-1">AUSGEWÄHLTE ARBEITSPROBEN</div>
+        <h2 id="ui_casesHeading" class="font-serif-display text-2xl sm:text-3xl font-bold">Fallstudien & Praxisnachweise</h2>
+      </div>
+
+      <div class="no-print flex flex-wrap items-center gap-1.5">
+        <button data-filter="all" type="button" id="ui_fAll" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium btn-primary cursor-pointer transition-colors">Alle (6)</button>
+        <button data-filter="legal" type="button" id="ui_fLegal" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium surface-card text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors">Recht & Verträge</button>
+        <button data-filter="hr" type="button" id="ui_fHr" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium surface-card text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors">Büro, HR & Lohn</button>
+        <button data-filter="qa" type="button" id="ui_fQa" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium surface-card text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors">QA & Digital</button>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <article data-cat="legal" class="case-card surface-card rounded-[26px] p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-serif-display text-xl font-bold text-[var(--accent)]">01</span>
+            <span class="badge-legal text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full surface-subtle text-[var(--text-muted)]">RECHT & VERTRÄGE</span>
+          </div>
+          <h3 data-key="c1_title" class="editable-field text-lg font-bold mb-3">Vertragsgestaltung & Risikoprüfung im Unternehmensalltag</h3>
+          <div class="space-y-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+            <p><strong class="text-[var(--text-main)]" id="lbl_ctx_1">Ausgangslage:</strong> <span data-key="c1_ctx" class="editable-field">Wiederkehrende Liefer-, Dienstleistungs- und Kooperationsverträge mit unklaren Haftungs- und Zahlungsfristen führten zu Rückfragen und Verzögerungen.</span></p>
+            <p><strong class="text-[var(--text-main)]" id="lbl_act_1">Vorgehen:</strong> <span data-key="c1_act" class="editable-field">Entwicklung standardisierter Vertragsvorlagen, strukturierter Prüf-Checklisten sowie rechtliche Begleitung von Verhandlungen.</span></p>
+            <p><strong class="text-[var(--text-main)]" id="lbl_res_1">Ergebnis:</strong> <span data-key="c1_res" class="editable-field">Deutlich schnellere Freigabeprozesse, minimierte Zahlungsausfälle und rechtssichere Dokumentation über 15 Jahre Berufspraxis.</span></p>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-[var(--border-color)] flex flex-wrap gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
+          <span class="surface-subtle px-2.5 py-1 rounded-full">Vertragsrecht</span>
+          <span class="surface-subtle px-2.5 py-1 rounded-full">Compliance</span>
+          <span class="surface-subtle px-2.5 py-1 rounded-full">Dokumentenprüfung</span>
+        </div>
+      </article>
+
+      <article data-cat="legal" class="case-card surface-card rounded-[26px] p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-serif-display text-xl font-bold text-[var(--accent)]">02</span>
+            <span class="badge-legal text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full surface-subtle text-[var(--text-muted)]">RECHT & VERTRÄGE</span>
+          </div>
+          <h3 data-key="c2_title" class="editable-field text-lg font-bold mb-3">Konfliktlösung & Prozessvertretung in komplexen Mandaten</h3>
+          <div class="space-y-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+            <p><strong class="text-[var(--text-main)]" id="lbl_ctx_2">Ausgangslage:</strong> <span data-key="c2_ctx" class="editable-field">Anspruchsvolle Streitfälle mit umfangreichen Beweisunterlagen, engen gesetzlichen Fristen und hohen Anforderungen an die Sachverhaltsdarstellung.</span></p>
+            <p><strong class="text-[var(--text-main)]" id="lbl_act_2">Vorgehen:</strong> <span data-key="c2_act" class="editable-field">Systematische Aktenanalyse, Ausarbeitung präziser Schriftsätze sowie ruhige, lösungsorientierte Kommunikation mit Mandanten, Gegenseite und Gerichten.</span></p>
+            <p><strong class="text-[var(--text-main)]" id="lbl_res_2">Ergebnis:</strong> <span data-key="c2_res" class="editable-field">Erfolgreiche Durchsetzung von Mandanteninteressen, außerprozessuale Einigungen und 100 % Fristentreue.</span></p>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-[var(--border-color)] flex flex-wrap gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
+          <span class="surface-subtle px-2.5 py-1 rounded-full">Prozessführung</span>
+          <span class="surface-subtle px-2.5 py-1 rounded-full">Fristenmanagement</span>
+          <span class="surface-subtle px-2.5 py-1 rounded-full">Verhandlungsführung</span>
+        </div>
+      </article>
+
+      <article data-cat="hr" class="case-card surface-card rounded-[26px] p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-serif-display text-xl font-bold text-[var(--accent)]">03</span>
+            <span class="badge-hr text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full surface-subtle text-[var(--text-muted)]">BÜRO, HR & LOHN</span>
+          </div>
+          <h3 data-key="c3_title" class="editable-field text-lg font-bold mb-3">Personalverwaltung & Lohn- und Gehaltsabrechnung (Deutschland)</h3>
+          <div class="space-y-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+            <p><strong class="text-[var(--text-main)]" id="lbl_ctx_3">Ausgangslage:</strong> <span data-key="c3_ctx" class="editable-field">Übertragung juristischer Sorgfalt auf deutsche HR-Prozesse, Stammdatenpflege, Arbeitszeiterfassung sowie Lohn- und Gehaltsabrechnung.</span></p>
+            <p><strong class="text-[var(--text-main)]" id="lbl_act_3">Vorgehen:</strong> <span data-key="c3_act" class="editable-field">Praxisorientierte Weiterbildung bei der Digitalen Westfälischen (2026–2027) inkl. Erprobungsphase bei der Online-Akademie für Buchhaltung und Personal.</span></p>
+            <p><strong class="text-[var(--text-main)]" id="lbl_res_3">Ergebnis:</strong> <span data-key="c3_res" class="editable-field">Sichere Anwendung deutscher Personal- und Abrechnungsstandards sowie strukturierte Bearbeitung sensibler Mitarbeiterdaten.</span></p>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-[var(--border-color)] flex flex-wrap gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
+          <span class="surface-subtle px-2.5 py-1 rounded-full">Lohn & Gehalt</span>
+          <span class="surface-subtle px-2.5 py-1 rounded-full">Personalakten</span>
+          <span class="surface-subtle px-2.5 py-1 rounded-full">Digitale Westfälische</span>
+        </div>
+      </article>
+
+      <article data-cat="hr" class="case-card surface-card rounded-[26px] p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-serif-display text-xl font-bold text-[var(--accent)]">04</span>
+            <span class="badge-hr text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full surface-subtle text-[var(--text-muted)]">BÜRO, HR & LOHN</span>
+          </div>
+          <h3 data-key="c4_title" class="editable-field text-lg font-bold mb-3">Professionelle Geschäftskorrespondenz auf Deutsch (B2 Beruf)</h3>
+          <div class="space-y-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+            <p><strong class="text-[var(--text-main)]" id="lbl_ctx_4">Ausgangslage:</strong> <span data-key="c4_ctx" class="editable-field">Anforderung an formvollendete schriftliche und mündliche Kommunikation mit Behörden, Kunden, Lieferanten und internen Teams in Deutschland.</span></p>
+            <p><strong class="text-[var(--text-main)]" id="lbl_act_4">Vorgehen:</strong> <span data-key="c4_act" class="editable-field">Abschluss des B2-Berufssprachkurses an der VHS Hanau mit telc-Zertifikat sowie tägliche Praxis in Outlook, MS Word und MS Excel.</span></p>
+            <p><strong class="text-[var(--text-main)]" id="lbl_res_4">Ergebnis:</strong> <span data-key="c4_res" class="editable-field">Klare, höfliche Geschäftskorrespondenz, präzise Protokollführung und zuverlässige Terminkoordination.</span></p>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-[var(--border-color)] flex flex-wrap gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
+          <span class="surface-subtle px-2.5 py-1 rounded-full">telc Deutsch B2 Beruf</span>
+          <span class="surface-subtle px-2.5 py-1 rounded-full">MS Office 365</span>
+          <span class="surface-subtle px-2.5 py-1 rounded-full">Korrespondenz</span>
+        </div>
+      </article>
+
+      <article data-cat="qa" class="case-card surface-card rounded-[26px] p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-serif-display text-xl font-bold text-[var(--accent)]">05</span>
+            <span class="badge-qa text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full surface-subtle text-[var(--text-muted)]">QA & DIGITAL</span>
+          </div>
+          <h3 data-key="c5_title" class="editable-field text-lg font-bold mb-3">Software-Qualitätssicherung (QA) & Strukturierte Testfälle</h3>
+          <div class="space-y-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+            <p><strong class="text-[var(--text-main)]" id="lbl_ctx_5">Ausgangslage:</strong> <span data-key="c5_ctx" class="editable-field">Digitale Workflows und Fachanwendungen erfordern ein geschultes Auge für Logikfehler, Grenzwerte und inkonsistente Dateneingaben.</span></p>
+            <p><strong class="text-[var(--text-main)]" id="lbl_act_5">Vorgehen:</strong> <span data-key="c5_act" class="editable-field">Zertifizierte Weiterbildung im Software-Testing (2022): Erstellung von Testfällen, reproduzierbare Fehlerberichte und systematische Prüfung von Web-Anwendungen.</span></p>
+            <p><strong class="text-[var(--text-main)]" id="lbl_res_5">Ergebnis:</strong> <span data-key="c5_res" class="editable-field">Schnelle Einarbeitung in neue ERP-, HR- und Office-Software sowie hohe Fehlererkennung bei Abrechnungen und Tabellen.</span></p>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-[var(--border-color)] flex flex-wrap gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
+          <span class="surface-subtle px-2.5 py-1 rounded-full">QA-Zertifikat</span>
+          <span class="surface-subtle px-2.5 py-1 rounded-full">Test-Design</span>
+          <span class="surface-subtle px-2.5 py-1 rounded-full">Trello & Workflows</span>
+        </div>
+      </article>
+
+      <article data-cat="legal" class="case-card surface-card rounded-[26px] p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-serif-display text-xl font-bold text-[var(--accent)]">06</span>
+            <span class="badge-legal text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full surface-subtle text-[var(--text-muted)]">QUALIFIKATION</span>
+          </div>
+          <h3 data-key="c6_title" class="editable-field text-lg font-bold mb-3">Offizielle ZAB-Zeugnisbewertung & Akademische Basis</h3>
+          <div class="space-y-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+            <p><strong class="text-[var(--text-main)]" id="lbl_ctx_6">Ausgangslage:</strong> <span data-key="c6_ctx" class="editable-field">Transparenz für deutsche Arbeitgeber hinsichtlich der Gleichwertigkeit ausländischer Hochschulabschlüsse.</span></p>
+            <p><strong class="text-[var(--text-main)]" id="lbl_act_6">Vorgehen:</strong> <span data-key="c6_act" class="editable-field">Erfolgreiche Durchführung des Anerkennungsverfahrens bei der Zentralstelle für ausländisches Bildungswesen (ZAB) für Bachelor und Spezialist der Rechtswissenschaften.</span></p>
+            <p><strong class="text-[var(--text-main)]" id="lbl_res_6">Ergebnis:</strong> <span data-key="c6_res" class="editable-field">Offiziell anerkannte akademische Qualifikation in Deutschland als verlässliches Fundament für verantwortungsvolle kaufmännische und juristische Aufgaben.</span></p>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-[var(--border-color)] flex flex-wrap gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
+          <span class="surface-subtle px-2.5 py-1 rounded-full">ZAB-Anerkennung</span>
+          <span class="surface-subtle px-2.5 py-1 rounded-full">Hochschulabschluss</span>
+          <span class="surface-subtle px-2.5 py-1 rounded-full">Sorgfalt & Struktur</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="surface-card rounded-[24px] p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="max-w-2xl">
+        <div id="ui_privacyKicker" class="text-[11px] font-bold uppercase accent-label mb-1">HINWEIS ZUM DATENSCHUTZ & UNTERLAGEN</div>
+        <p data-key="privacy_note" class="editable-field text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+          Alle Praxisbeispiele sind aus Gründen der Vertraulichkeit anonymisiert dargestellt. Zeugnisse, ZAB-Zeugnisbewertung und Zertifikate sende ich Ihnen auf Wunsch gerne als PDF zu.
+        </p>
+      </div>
+
+      <div class="no-print flex flex-wrap items-center gap-2 shrink-0">
+        <a href="./CV_yehor_stiahin_updated_7_3.html#lang=de" id="ui_openCvBtn" class="px-4 py-2.5 rounded-full text-xs font-medium btn-primary transition-opacity hover:opacity-90">
+          Lebenslauf öffnen
+        </a>
+        <a href="./visitenkarte_yehor_stiahin_updated_8_3.html#lang=de" id="ui_openCardBtn" class="px-4 py-2.5 rounded-full text-xs font-medium border border-[var(--border-color)] hover:opacity-85">
+          Visitenkarte öffnen
+        </a>
+        <a id="pfBottomLinkedinLink" href="https://www.linkedin.com/in/yehor-stiahin-7018862a8" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full text-xs font-medium border border-[var(--border-color)] hover:opacity-85">
+          LinkedIn ↗
+        </a>
+        <button id="resetBtn" type="button" class="px-3.5 py-2.5 rounded-full text-xs font-medium border border-[var(--border-color)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer">
+          <span id="ui_resetBtn">Zurücksetzen</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="border-t border-[var(--border-color)] pt-5 pb-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+      <div>© 2026 Yehor Stiahin · Hanau, Deutschland</div>
+      <div data-key="footer_note" class="editable-field">Portfolio & Arbeitsproben — vielen Dank für Ihre Zeit.</div>
+    </footer>
+
+  </main>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full text-xs font-medium text-white shadow-lg opacity-0 pointer-events-none transition-opacity duration-200" style="background-color: var(--primary);">
+    Hinweis
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'yehor_stiahin_portfolio_4langs_v3';
+      const SHARED_PROFILE_KEY = 'yehor_stiahin_shared_profile_v1';
+      const CANONICAL_EMAIL = 'lawyer1605@outlook.com';
+      const CANONICAL_LINKEDIN = 'https://www.linkedin.com/in/yehor-stiahin-7018862a8';
+      const CV_FILE = './CV_yehor_stiahin_updated_7_3.html';
+      const CARD_FILE = './visitenkarte_yehor_stiahin_updated_8_3.html';
+      const ALL_LANGS = ['de', 'en', 'ua', 'ru'];
+
+      function normalizeEmail(val) {
+        const clean = (val || '').replace(/^mailto:/i, '').trim();
+        if (!clean || clean.includes('example.com') || !clean.includes('@')) {
+          return CANONICAL_EMAIL;
+        }
+        return clean;
+      }
+
+      function normalizeUrl(val) {
+        const raw = (val || '').trim() || CANONICAL_LINKEDIN;
+        return /^https?:\/\//i.test(raw) ? raw : `https://${raw.replace(/^\/+/, '')}`;
+      }
+
+      const UI_STRINGS = {
+        de: {
+          brandTitle: 'PORTFOLIO & ARBEITSPROBEN',
+          saved: 'Gespeichert',
+          themeBtn: 'Design',
+          editBtn: 'Bearbeiten',
+          editDone: 'Fertig',
+          printBtn: 'PDF / Drucken',
+          backToResume: 'Zum Lebenslauf (CV) ↗',
+          backToCard: 'Visitenkarte ↗',
+          casesKicker: 'AUSGEWÄHLTE ARBEITSPROBEN',
+          casesHeading: 'Fallstudien & Praxisnachweise',
+          fAll: 'Alle (6)',
+          fLegal: 'Recht & Verträge',
+          fHr: 'Büro, HR & Lohn',
+          fQa: 'QA & Digital',
+          badgeLegal: 'RECHT & VERTRÄGE',
+          badgeHr: 'BÜRO, HR & LOHN',
+          badgeQa: 'QA & DIGITAL',
+          lblCtx: 'Ausgangslage:',
+          lblAct: 'Vorgehen:',
+          lblRes: 'Ergebnis:',
+          privacyKicker: 'HINWEIS ZUM DATENSCHUTZ & UNTERLAGEN',
+          openCvBtn: 'Lebenslauf öffnen',
+          openCardBtn: 'Visitenkarte öffnen',
+          resetBtn: 'Zurücksetzen',
+          toastEdit: 'Bearbeitungsmodus aktiviert',
+          toastReset: 'Portfolio auf Standardwerte zurückgesetzt'
+        },
+        en: {
+          brandTitle: 'PORTFOLIO & CASE STUDIES',
+          saved: 'Saved',
+          themeBtn: 'Theme',
+          editBtn: 'Edit',
+          editDone: 'Done',
+          printBtn: 'PDF / Print',
+          backToResume: 'Open Resume (CV) ↗',
+          backToCard: 'Business Card ↗',
+          casesKicker: 'SELECTED WORK SAMPLES',
+          casesHeading: 'Case Studies & Practical Track Record',
+          fAll: 'All (6)',
+          fLegal: 'Law & Contracts',
+          fHr: 'Office, HR & Payroll',
+          fQa: 'QA & Digital',
+          badgeLegal: 'LAW & CONTRACTS',
+          badgeHr: 'OFFICE, HR & PAYROLL',
+          badgeQa: 'QA & DIGITAL',
+          lblCtx: 'Context:',
+          lblAct: 'Approach:',
+          lblRes: 'Outcome:',
+          privacyKicker: 'CONFIDENTIALITY & CREDENTIALS NOTE',
+          openCvBtn: 'Open Resume (CV)',
+          openCardBtn: 'Open Business Card',
+          resetBtn: 'Reset',
+          toastEdit: 'Edit mode enabled',
+          toastReset: 'Portfolio reset to default'
+        },
+        ua: {
+          brandTitle: 'ПОРТФОЛІО ТА ПРИКЛАДИ РОБІТ',
+          saved: 'Збережено',
+          themeBtn: 'Тема',
+          editBtn: 'Редагувати',
+          editDone: 'Готово',
+          printBtn: 'PDF / Друк',
+          backToResume: 'Відкрити резюме (CV) ↗',
+          backToCard: 'Візитівка ↗',
+          casesKicker: 'ВИБРАНІ ПРИКЛАДИ ПРАКТИКИ',
+          casesHeading: 'Кейси та підтвердження компетенцій',
+          fAll: 'Усі (6)',
+          fLegal: 'Право і договори',
+          fHr: 'Офіс, HR і зарплата',
+          fQa: 'QA та цифрові навички',
+          badgeLegal: 'ПРАВО І ДОГОВОРИ',
+          badgeHr: 'ОФІС, HR І ЗАРПЛАТА',
+          badgeQa: 'QA ТА DIGITAL',
+          lblCtx: 'Завдання:',
+          lblAct: 'Дії:',
+          lblRes: 'Результат:',
+          privacyKicker: 'ПРИМІТКА ЩОДО КОНФІДЕНЦІЙНОСТІ ТА ДОКУМЕНТІВ',
+          openCvBtn: 'Відкрити резюме',
+          openCardBtn: 'Відкрити візитівку',
+          resetBtn: 'Скинути',
+          toastEdit: 'Режим редагування увімкнено',
+          toastReset: 'Портфоліо скинуто до початкових даних'
+        },
+        ru: {
+          brandTitle: 'ПОРТФОЛИО И ПРИМЕРЫ РАБОТ',
+          saved: 'Сохранено',
+          themeBtn: 'Тема',
+          editBtn: 'Редактировать',
+          editDone: 'Готово',
+          printBtn: 'PDF / Печать',
+          backToResume: 'Открыть резюме (CV) ↗',
+          backToCard: 'Визитка ↗',
+          casesKicker: 'ИЗБРАННЫЕ ПРИМЕРЫ ПРАКТИКИ',
+          casesHeading: 'Кейсы и подтверждение компетенций',
+          fAll: 'Все (6)',
+          fLegal: 'Право и договоры',
+          fHr: 'Офис, HR и зарплата',
+          fQa: 'QA и цифровые навыки',
+          badgeLegal: 'ПРАВО И ДОГОВОРЫ',
+          badgeHr: 'ОФИС, HR И ЗАРПЛАТА',
+          badgeQa: 'QA И DIGITAL',
+          lblCtx: 'Задача:',
+          lblAct: 'Действия:',
+          lblRes: 'Результат:',
+          privacyKicker: 'ПРИМЕЧАНИЕ О КОНФИДЕНЦИАЛЬНОСТИ И ДОКУМЕНТАХ',
+          openCvBtn: 'Открыть резюме',
+          openCardBtn: 'Открыть визитку',
+          resetBtn: 'Сбросить',
+          toastEdit: 'Режим редактирования включён',
+          toastReset: 'Портфолио сброшено к исходным данным'
+        }
+      };
+
+      const DEFAULT_DATA = {
+        de: {
+          hero_kicker: 'PORTFOLIO · PRAXISBEISPIELE & KOMPETENZEN',
+          hero_title: 'Yehor Stiahin',
+          hero_subtitle: 'Juristische Genauigkeit (15 Jahre Praxis) kombiniert mit deutscher Büroorganisation, Personalverwaltung, Lohn- und Gehaltsabrechnung sowie strukturierter Qualitätssicherung (QA).',
+          hero_loc: 'Hanau, Hessen · Deutschland',
+          hero_email: CANONICAL_EMAIL,
+          hero_link: CANONICAL_LINKEDIN,
+          hero_availability: 'Verfügbar für Büro- & Hybrid-Positionen',
+          c1_title: 'Vertragsgestaltung & Risikoprüfung im Unternehmensalltag',
+          c1_ctx: 'Wiederkehrende Liefer-, Dienstleistungs- und Kooperationsverträge mit unklaren Haftungs- und Zahlungsfristen führten zu Rückfragen und Verzögerungen.',
+          c1_act: 'Entwicklung standardisierter Vertragsvorlagen, strukturierter Prüf-Checklisten sowie rechtliche Begleitung von Verhandlungen.',
+          c1_res: 'Deutlich schnellere Freigabeprozesse, minimierte Zahlungsausfälle und rechtssichere Dokumentation über 15 Jahre Berufspraxis.',
+          c2_title: 'Konfliktlösung & Prozessvertretung in komplexen Mandaten',
+          c2_ctx: 'Anspruchsvolle Streitfälle mit umfangreichen Beweisunterlagen, engen gesetzlichen Fristen und hohen Anforderungen an die Sachverhaltsdarstellung.',
+          c2_act: 'Systematische Aktenanalyse, Ausarbeitung präziser Schriftsätze sowie ruhige, lösungsorientierte Kommunikation mit Mandanten, Gegenseite und Gerichten.',
+          c2_res: 'Erfolgreiche Durchsetzung von Mandanteninteressen, außerprozessuale Einigungen und 100 % Fristentreue.',
+          c3_title: 'Personalverwaltung & Lohn- und Gehaltsabrechnung (Deutschland)',
+          c3_ctx: 'Übertragung juristischer Sorgfalt auf deutsche HR-Prozesse, Stammdatenpflege, Arbeitszeiterfassung sowie Lohn- und Gehaltsabrechnung.',
+          c3_act: 'Praxisorientierte Weiterbildung bei der Digitalen Westfälischen (2026–2027) inkl. Erprobungsphase bei der Online-Akademie für Buchhaltung und Personal.',
+          c3_res: 'Sichere Anwendung deutscher Personal- und Abrechnungsstandards sowie strukturierte Bearbeitung sensibler Mitarbeiterdaten.',
+          c4_title: 'Professionelle Geschäftskorrespondenz auf Deutsch (B2 Beruf)',
+          c4_ctx: 'Anforderung an formvollendete schriftliche und mündliche Kommunikation mit Behörden, Kunden, Lieferanten und internen Teams in Deutschland.',
+          c4_act: 'Abschluss des B2-Berufssprachkurses an der VHS Hanau mit telc-Zertifikat sowie tägliche Praxis in Outlook, MS Word und MS Excel.',
+          c4_res: 'Klare, höfliche Geschäftskorrespondenz, präzise Protokollführung und zuverlässige Terminkoordination.',
+          c5_title: 'Software-Qualitätssicherung (QA) & Strukturierte Testfälle',
+          c5_ctx: 'Digitale Workflows und Fachanwendungen erfordern ein geschultes Auge für Logikfehler, Grenzwerte und inkonsistente Dateneingaben.',
+          c5_act: 'Zertifizierte Weiterbildung im Software-Testing (2022): Erstellung von Testfällen, reproduzierbare Fehlerberichte und systematische Prüfung von Web-Anwendungen.',
+          c5_res: 'Schnelle Einarbeitung in neue ERP-, HR- und Office-Software sowie hohe Fehlererkennung bei Abrechnungen und Tabellen.',
+          c6_title: 'Offizielle ZAB-Zeugnisbewertung & Akademische Basis',
+          c6_ctx: 'Transparenz für deutsche Arbeitgeber hinsichtlich der Gleichwertigkeit ausländischer Hochschulabschlüsse.',
+          c6_act: 'Erfolgreiche Durchführung des Anerkennungsverfahrens bei der Zentralstelle für ausländisches Bildungswesen (ZAB) für Bachelor und Spezialist der Rechtswissenschaften.',
+          c6_res: 'Offiziell anerkannte akademische Qualifikation in Deutschland als verlässliches Fundament für verantwortungsvolle kaufmännische und juristische Aufgaben.',
+          privacy_note: 'Alle Praxisbeispiele sind aus Gründen der Vertraulichkeit anonymisiert dargestellt. Zeugnisse, ZAB-Zeugnisbewertung und Zertifikate sende ich Ihnen auf Wunsch gerne als PDF zu.',
+          footer_note: 'Portfolio & Arbeitsproben — vielen Dank für Ihre Zeit.'
+        },
+        en: {
+          hero_kicker: 'PORTFOLIO · CASE STUDIES & COMPETENCIES',
+          hero_title: 'Yehor Stiahin',
+          hero_subtitle: 'Legal precision (15 years of practice) combined with German office administration, HR management, payroll accounting, and structured Quality Assurance (QA).',
+          hero_loc: 'Hanau, Hesse · Germany',
+          hero_email: CANONICAL_EMAIL,
+          hero_link: CANONICAL_LINKEDIN,
+          hero_availability: 'Available for on-site & hybrid roles',
+          c1_title: 'Contract Drafting & Risk Assessment in Business Operations',
+          c1_ctx: 'Recurring supply, service, and cooperation agreements with ambiguous liability and payment terms caused delays and disputes.',
+          c1_act: 'Developed standardized contract templates, structured compliance checklists, and provided legal support during negotiations.',
+          c1_res: 'Faster approval cycles, minimized payment defaults, and legally sound documentation across 15 years of practice.',
+          c2_title: 'Dispute Resolution & Litigation in Complex Client Cases',
+          c2_ctx: 'Challenging disputes involving extensive evidentiary records, strict statutory deadlines, and high demands on factual accuracy.',
+          c2_act: 'Systematic case file analysis, drafting of precise legal briefs, and composed, solution-oriented communication with clients and courts.',
+          c2_res: 'Successful protection of client interests, out-of-court settlements, and 100% deadline compliance.',
+          c3_title: 'HR Administration & German Payroll Accounting',
+          c3_ctx: 'Applying legal diligence to German HR workflows, employee master data, time tracking, and payroll processing (Lohn- und Gehaltsabrechnung).',
+          c3_act: 'Hands-on retraining at Digitale Westfälische (2026–2027) including a practical trial period at Online-Akademie für Buchhaltung und Personal.',
+          c3_res: 'Confident application of German HR and payroll standards as well as structured handling of confidential employee records.',
+          c4_title: 'Professional German Business Correspondence (B2 Beruf)',
+          c4_ctx: 'Requirement for polished written and spoken communication with authorities, clients, suppliers, and internal teams in Germany.',
+          c4_act: 'Completed the B2 Beruf vocational German course at VHS Hanau (telc certified) alongside daily practice in Outlook, MS Word, and Excel.',
+          c4_res: 'Clear, courteous business correspondence, accurate meeting minutes, and reliable schedule coordination.',
+          c5_title: 'Software Quality Assurance (QA) & Structured Test Cases',
+          c5_ctx: 'Digital workflows and business software require a keen eye for logic flaws, edge cases, and inconsistent data entries.',
+          c5_act: 'Certified Software Testing training (2022): designing test cases, reproducible bug reports, and systematic verification of web applications.',
+          c5_res: 'Rapid onboarding into new ERP, HR, and office tools with strong error-detection accuracy in spreadsheets and payroll data.',
+          c6_title: 'Official ZAB Degree Recognition & Academic Foundation',
+          c6_ctx: 'Providing German employers with clear transparency regarding the equivalence of foreign university degrees.',
+          c6_act: 'Completed official degree evaluation (Zeugnisbewertung) by the Central Office for Foreign Education (ZAB) for Bachelor and Specialist of Laws.',
+          c6_res: 'Officially recognized university qualification in Germany serving as a solid foundation for responsible administrative and legal roles.',
+          privacy_note: 'All case examples are anonymized to protect client confidentiality. References, ZAB Statement of Comparability, and certificates are available in PDF format upon request.',
+          footer_note: 'Portfolio & Work Samples — thank you for your time.'
+        },
+        ua: {
+          hero_kicker: 'ПОРТФОЛІО · ПРАКТИЧНІ КЕЙСИ ТА КОМПЕТЕНЦІЇ',
+          hero_title: 'Єгор Стягін (Yehor Stiahin)',
+          hero_subtitle: 'Юридична точність (15 років практики) у поєднанні з німецьким офісним адмініструванням, кадровим обліком, розрахунком заробітної плати та тестуванням ПЗ (QA).',
+          hero_loc: 'Ханау, Гессен · Німеччина',
+          hero_email: CANONICAL_EMAIL,
+          hero_link: CANONICAL_LINKEDIN,
+          hero_availability: 'Відкритий до роботи в офісі та гібридному форматі',
+          c1_title: 'Розробка договорів та правовий аудит ризиків у бізнесі',
+          c1_ctx: 'Регулярні договори поставки, надання послуг та співпраці з нечіткими умовами відповідальності й строків оплати спричиняли затримки та спори.',
+          c1_act: 'Створив стандартизовані шаблони договорів, чек-листи правової перевірки та забезпечував юридичний супровід переговорів.',
+          c1_res: 'Прискорення погодження контрактів, мінімізація прострочених платежів і бездоганна правова документація протягом 15 років практики.',
+          c2_title: 'Вирішення спорів та представництво у складних клієнтських справах',
+          c2_ctx: 'Складні судові процеси з великим обсягом доказової бази, жорсткими процесуальними строками та високими вимогами до аргументації.',
+          c2_act: 'Системний аналіз матеріалів, підготовка вивірених процесуальних документів і зважена комунікація з клієнтами, опонентами та судами.',
+          c2_res: 'Успішний захист інтересів клієнтів, досудові врегулювання та 100% дотримання строків.',
+          c3_title: 'Кадрове діловодство та розрахунок зарплати (Німеччина)',
+          c3_ctx: 'Застосування юридичної уважності в німецьких HR-процесах, веденні особових справ, обліку робочого часу та Lohn- und Gehaltsabrechnung.',
+          c3_act: 'Практична перекваліфікація у Digitale Westfälische (2026–2027) та пробне навчання в Online-Akademie für Buchhaltung und Personal.',
+          c3_res: 'Впевнене володіння німецькими стандартами кадрового адміністрування, розрахунку зарплати та захисту персональних даних.',
+          c4_title: 'Ділова кореспонденція німецькою мовою (telc B2 Beruf)',
+          c4_ctx: 'Вимога до грамотної письмової та усної комунікації з державними установами, клієнтами, постачальниками та колегами в Німеччині.',
+          c4_act: 'Закінчення професійного курсу B2 Beruf у VHS Hanau із сертифікатом telc та щоденна робота в Outlook, MS Word і MS Excel.',
+          c4_res: 'Чітке, коректне ділове листування, точне ведення протоколів і надійна координація графіків.',
+          c5_title: 'Забезпечення якості ПЗ (QA) та структуровані тест-кейси',
+          c5_ctx: 'Цифрові офісні процеси потребують уважного контролю логіки роботи програм, граничних значень і коректності табличних даних.',
+          c5_act: 'Сертифіковане навчання тестуванню ПЗ (2022): проєктування тест-кейсів, опис баг-репортів і системна перевірка вебдодатків.',
+          c5_res: 'Швидке опанування нових ERP-, HR- та офісних систем і висока точність виявлення помилок у звітах і розрахунках.',
+          c6_title: 'Офіційне визнання дипломів у Німеччині (ZAB)',
+          c6_ctx: 'Підтвердження для німецьких роботодавців повної відповідності вищої юридичної освіти німецьким академічним стандартам.',
+          c6_act: 'Успішне проходження процедури оцінки дипломів бакалавра та спеціаліста права у відомстві ZAB (Zeugnisbewertung).',
+          c6_res: 'Офіційно визнана вища освіта в Німеччині як надійний фундамент для відповідальної адміністративної та правової роботи.',
+          privacy_note: 'Усі практичні приклади наведено в анонімізованому вигляді з міркувань конфіденційності. Рекомендації, визнання ZAB та сертифікати надам у форматі PDF за запитом.',
+          footer_note: 'Портфоліо та приклади робіт — дякую за приділений час.'
+        },
+        ru: {
+          hero_kicker: 'ПОРТФОЛИО · ПРАКТИЧЕСКИЕ КЕЙСЫ И КОМПЕТЕНЦИИ',
+          hero_title: 'Егор Стягин (Yehor Stiahin)',
+          hero_subtitle: 'Юридическая точность (15 лет практики) в сочетании с немецким офисным администрированием, кадровым учётом, расчётом заработной платы и тестированием ПО (QA).',
+          hero_loc: 'Ханау, Гессен · Германия',
+          hero_email: CANONICAL_EMAIL,
+          hero_link: CANONICAL_LINKEDIN,
+          hero_availability: 'Открыт к работе в офисе и гибридном формате',
+          c1_title: 'Договорная работа и правовой аудит рисков в бизнесе',
+          c1_ctx: 'Регулярные договоры поставки, оказания услуг и сотрудничества с размытыми условиями ответственности и сроков оплаты вызывали задержки и споры.',
+          c1_act: 'Разработал стандартизированные шаблоны договоров, чек-листы правовой проверки и сопровождал сложные переговоры.',
+          c1_res: 'Ускорение согласования контрактов, снижение просроченной задолженности и безупречная документация на протяжении 15 лет практики.',
+          c2_title: 'Разрешение споров и представительство в сложных клиентских делах',
+          c2_ctx: 'Сложные судебные процессы с большим объёмом доказательств, жёсткими процессуальными сроками и высокими требованиями к аргументации.',
+          c2_act: 'Системный анализ материалов, подготовка выверенных процессуальных документов и спокойная, конструктивная коммуникация с клиентами, оппонентами и судами.',
+          c2_res: 'Успешная защита интересов клиентов, досудебные урегулирования и 100% соблюдение сроков.',
+          c3_title: 'Кадровое делопроизводство и расчёт зарплаты (Германия)',
+          c3_ctx: 'Применение юридической внимательности в немецких HR-процессах, ведении личных дел, учёте рабочего времени и Lohn- und Gehaltsabrechnung.',
+          c3_act: 'Практическая переквалификация в Digitale Westfälische (2026–2027) и пробное обучение в Online-Akademie für Buchhaltung und Personal.',
+          c3_res: 'Уверенное владение немецкими стандартами кадрового администрирования, расчёта зарплаты и защиты персональных данных.',
+          c4_title: 'Деловая переписка на немецком языке (telc B2 Beruf)',
+          c4_ctx: 'Требование к грамотной письменной и устной коммуникации с ведомствами, клиентами, поставщиками и коллегами в Германии.',
+          c4_act: 'Окончание профессионального курса B2 Beruf в VHS Hanau с сертификатом telc и ежедневная практика в Outlook, MS Word и MS Excel.',
+          c4_res: 'Чёткая, корректная деловая корреспонденция, точное ведение протоколов и надёжная координация графиков.',
+          c5_title: 'Обеспечение качества ПО (QA) и структурированные тест-кейсы',
+          c5_ctx: 'Цифровые офисные процессы требуют внимательного контроля логики программ, граничных значений и корректности табличных данных.',
+          c5_act: 'Сертифицированное обучение тестированию ПО (2022): проектирование тест-кейсов, оформление баг-репортов и системная проверка веб-приложений.',
+          c5_res: 'Быстрое освоение новых ERP-, HR- и офисных систем и высокая точность выявления ошибок в отчётах и расчётах.',
+          c6_title: 'Официальное признание дипломов в Германии (ZAB)',
+          c6_ctx: 'Подтверждение для немецких работодателей полного соответствия высшего юридического образования немецким академическим стандартам.',
+          c6_act: 'Успешное прохождение процедуры оценки дипломов бакалавра и специалиста права в ведомстве ZAB (Zeugnisbewertung).',
+          c6_res: 'Официально признанное высшее образование в Германии как надёжный фундамент для ответственной административной и правовой работы.',
+          privacy_note: 'Все практические примеры представлены в обезличенном виде из соображений конфиденциальности. Рекомендации, признание ZAB и сертификаты направлю в формате PDF по запросу.',
+          footer_note: 'Портфолио и примеры работ — спасибо за уделённое время.'
+        }
+      };
+
+      let isEditMode = false;
+      let state = {
+        lang: 'de',
+        theme: 'light',
+        data: JSON.parse(JSON.stringify(DEFAULT_DATA))
+      };
+
+      const toastEl = document.getElementById('toast');
+      const saveStatusEl = document.getElementById('saveStatus');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0');
+        clearTimeout(toastEl._timer);
+        toastEl._timer = setTimeout(() => toastEl.classList.add('opacity-0'), 2400);
+      }
+
+      function enforceCanonicalFieldsInState() {
+        ALL_LANGS.forEach(l => {
+          if (!state.data[l]) state.data[l] = JSON.parse(JSON.stringify(DEFAULT_DATA[l]));
+          state.data[l].hero_email = normalizeEmail(state.data[l].hero_email);
+          state.data[l].hero_link = normalizeUrl(state.data[l].hero_link);
+        });
+      }
+
+      function syncSharedContactStorage() {
+        try {
+          const cur = state.data[state.lang] || {};
+          const shared = {
+            email: normalizeEmail(cur.hero_email),
+            linkedin: normalizeUrl(cur.hero_link),
+            updatedAt: Date.now()
+          };
+          localStorage.setItem(SHARED_PROFILE_KEY, JSON.stringify(shared));
+        } catch (e) {}
+      }
+
+      function applySharedContactStorage() {
+        try {
+          const raw = localStorage.getItem(SHARED_PROFILE_KEY);
+          if (!raw) return;
+          const shared = JSON.parse(raw);
+          if (shared && typeof shared === 'object') {
+            ALL_LANGS.forEach(l => {
+              if (state.data[l]) {
+                if (shared.email) state.data[l].hero_email = normalizeEmail(shared.email);
+                if (shared.linkedin) state.data[l].hero_link = normalizeUrl(shared.linkedin);
+              }
+            });
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        enforceCanonicalFieldsInState();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          syncSharedContactStorage();
+          saveStatusEl.textContent = UI_STRINGS[state.lang].saved;
+        } catch (e) {}
+      }
+
+      function render() {
+        enforceCanonicalFieldsInState();
+        const lang = state.lang;
+        const ui = UI_STRINGS[lang];
+        const content = state.data[lang];
+
+        document.documentElement.lang = lang === 'ua' ? 'uk' : lang;
+        document.getElementById('ui_brandTitle').textContent = ui.brandTitle;
+        saveStatusEl.textContent = ui.saved;
+        document.getElementById('ui_themeBtn').textContent = ui.themeBtn;
+        document.getElementById('editBtnText').textContent = isEditMode ? ui.editDone : ui.editBtn;
+        document.getElementById('ui_printBtn').textContent = ui.printBtn;
+        document.getElementById('ui_backToResume').textContent = ui.backToResume;
+        document.getElementById('ui_backToCard').textContent = ui.backToCard;
+        document.getElementById('ui_casesKicker').textContent = ui.casesKicker;
+        document.getElementById('ui_casesHeading').textContent = ui.casesHeading;
+        document.getElementById('ui_fAll').textContent = ui.fAll;
+        document.getElementById('ui_fLegal').textContent = ui.fLegal;
+        document.getElementById('ui_fHr').textContent = ui.fHr;
+        document.getElementById('ui_fQa').textContent = ui.fQa;
+        document.getElementById('ui_privacyKicker').textContent = ui.privacyKicker;
+        document.getElementById('ui_openCvBtn').textContent = ui.openCvBtn;
+        document.getElementById('ui_openCardBtn').textContent = ui.openCardBtn;
+        document.getElementById('ui_resetBtn').textContent = ui.resetBtn;
+
+        document.querySelectorAll('.badge-legal').forEach(el => el.textContent = ui.badgeLegal);
+        document.querySelectorAll('.badge-hr').forEach(el => el.textContent = ui.badgeHr);
+        document.querySelectorAll('.badge-qa').forEach(el => el.textContent = ui.badgeQa);
+
+        for (let i = 1; i <= 6; i++) {
+          document.getElementById(`lbl_ctx_${i}`).textContent = ui.lblCtx;
+          document.getElementById(`lbl_act_${i}`).textContent = ui.lblAct;
+          document.getElementById(`lbl_res_${i}`).textContent = ui.lblRes;
+        }
+
+        document.querySelectorAll('.editable-field').forEach(el => {
+          const key = el.dataset.key;
+          if (key && content[key] !== undefined) {
+            el.textContent = content[key];
+          }
+        });
+
+        const langSuffix = `#lang=${lang}`;
+        const resolvedLi = normalizeUrl(content.hero_link);
+        const backCv = document.getElementById('ui_backToResume');
+        const openCv = document.getElementById('ui_openCvBtn');
+        const backCard = document.getElementById('ui_backToCard');
+        const openCard = document.getElementById('ui_openCardBtn');
+        const pfMail = document.getElementById('pfEmailLink');
+        const pfLiEl = document.getElementById('pfLinkedinLink');
+        const pfBottomLiEl = document.getElementById('pfBottomLinkedinLink');
+
+        if (backCv) backCv.href = `${CV_FILE}${langSuffix}`;
+        if (openCv) openCv.href = `${CV_FILE}${langSuffix}`;
+        if (backCard) backCard.href = `${CARD_FILE}${langSuffix}`;
+        if (openCard) openCard.href = `${CARD_FILE}${langSuffix}`;
+        if (pfMail) pfMail.href = `mailto:${content.hero_email}`;
+        if (pfLiEl) pfLiEl.href = resolvedLi;
+        if (pfBottomLiEl) pfBottomLiEl.href = resolvedLi;
+
+        document.querySelectorAll('.lang-tab').forEach(btn => {
+          if (btn.dataset.lang === lang) {
+            btn.classList.add('btn-primary');
+            btn.classList.remove('text-[var(--text-muted)]');
+          } else {
+            btn.classList.remove('btn-primary');
+            btn.classList.add('text-[var(--text-muted)]');
+          }
+        });
+      }
+
+      document.querySelectorAll('.lang-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.lang = btn.dataset.lang;
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        const dark = document.body.classList.toggle('dark-theme');
+        state.theme = dark ? 'dark' : 'light';
+        saveState();
+      });
+
+      [document.getElementById('pfEmailLink'), document.getElementById('pfLinkedinLink')].forEach(anchor => {
+        if (!anchor) return;
+        anchor.addEventListener('click', (e) => {
+          if (isEditMode) e.preventDefault();
+        });
+      });
+
+      const editBtn = document.getElementById('editBtn');
+      editBtn.addEventListener('click', () => {
+        isEditMode = !isEditMode;
+        document.body.classList.toggle('edit-mode', isEditMode);
+        document.querySelectorAll('.editable-field').forEach(el => {
+          el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+        });
+        if (isEditMode) {
+          editBtn.classList.add('btn-primary');
+          editBtn.classList.remove('surface-card');
+          showToast(UI_STRINGS[state.lang].toastEdit);
+        } else {
+          editBtn.classList.remove('btn-primary');
+          editBtn.classList.add('surface-card');
+          saveState();
+        }
+        render();
+      });
+
+      document.querySelectorAll('.editable-field').forEach(el => {
+        el.addEventListener('input', () => {
+          const key = el.dataset.key;
+          if (!key) return;
+          const val = el.textContent.trim();
+          if (key === 'hero_email') {
+            const clean = normalizeEmail(val);
+            ALL_LANGS.forEach(l => { state.data[l].hero_email = clean; });
+            const pfMail = document.getElementById('pfEmailLink');
+            if (pfMail) pfMail.href = `mailto:${clean}`;
+          } else if (key === 'hero_link') {
+            const cleanUrl = normalizeUrl(val);
+            ALL_LANGS.forEach(l => { state.data[l].hero_link = val; });
+            const pfLiEl = document.getElementById('pfLinkedinLink');
+            const pfBottomLiEl = document.getElementById('pfBottomLinkedinLink');
+            if (pfLiEl) pfLiEl.href = cleanUrl;
+            if (pfBottomLiEl) pfBottomLiEl.href = cleanUrl;
+          } else {
+            state.data[state.lang][key] = val;
+          }
+          saveState();
+        });
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.filter;
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('btn-primary');
+            b.classList.add('surface-card', 'text-[var(--text-muted)]');
+          });
+          btn.classList.add('btn-primary');
+          btn.classList.remove('surface-card', 'text-[var(--text-muted)]');
+
+          document.querySelectorAll('.case-card').forEach(card => {
+            if (f === 'all' || card.dataset.cat === f) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      document.getElementById('printBtn').addEventListener('click', () => {
+        if (isEditMode) editBtn.click();
+        window.print();
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(SHARED_PROFILE_KEY);
+        const keepLang = state.lang;
+        state.data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        state.lang = keepLang;
+        saveState();
+        render();
+        showToast(UI_STRINGS[state.lang].toastReset);
+      });
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {}
+
+      applySharedContactStorage();
+
+      const pfHashMatch = window.location.hash.match(/lang=(de|en|ua|ru)/i);
+      if (pfHashMatch && pfHashMatch[1]) {
+        state.lang = pfHashMatch[1].toLowerCase();
+      }
+
+      enforceCanonicalFieldsInState();
+      if (state.theme === 'dark') {
+        document.body.classList.add('dark-theme');
+      }
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === SHARED_PROFILE_KEY) {
+          applySharedContactStorage();
+          render();
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        const m = window.location.hash.match(/lang=(de|en|ua|ru)/i);
+        if (m && m[1] && ALL_LANGS.includes(m[1].toLowerCase())) {
+          state.lang = m[1].toLowerCase();
+          saveState();
+          render();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

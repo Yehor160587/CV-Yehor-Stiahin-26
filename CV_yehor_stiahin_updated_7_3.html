@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lebenslauf — Yehor Stiahin / Єгор Стягін / Егор Стягин</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #F5F2EB;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3EFE6;
+      --text-main: #1C1C1A;
+      --text-muted: #5C5B57;
+      --border-color: #E6E1D6;
+      --primary: #183A32;
+      --primary-light: #224F44;
+      --accent: #A0523B;
+      --accent-soft: #E5A488;
+    }
+
+    body.dark-theme {
+      --bg-page: #131514;
+      --bg-card: #1D201F;
+      --bg-subtle: #272B29;
+      --text-main: #F3F2EE;
+      --text-muted: #A6A59E;
+      --border-color: #2E3230;
+    }
+
+    body[data-palette="emerald"] {
+      --primary: #183A32;
+      --primary-light: #224F44;
+      --accent: #A0523B;
+      --accent-soft: #E5A488;
+    }
+    body[data-palette="navy"] {
+      --primary: #172A45;
+      --primary-light: #233D63;
+      --accent: #B86544;
+      --accent-soft: #E9B08E;
+    }
+    body[data-palette="burgundy"] {
+      --primary: #3B1A22;
+      --primary-light: #522631;
+      --accent: #B46545;
+      --accent-soft: #E6AE8E;
+    }
+    body[data-palette="slate"] {
+      --primary: #24292E;
+      --primary-light: #353C44;
+      --accent: #A0523B;
+      --accent-soft: #DFA588;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.2s ease;
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      transition: background-color 0.25s ease;
+    }
+
+    .hero-card {
+      background-color: var(--primary);
+      transition: background-color 0.25s ease;
+    }
+
+    .accent-label {
+      color: var(--accent);
+      letter-spacing: 0.12em;
+    }
+
+    .hero-accent-label {
+      color: var(--accent-soft);
+      letter-spacing: 0.12em;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-light);
+    }
+
+    body.edit-mode [contenteditable="true"] {
+      outline: 1.5px dashed rgba(160, 82, 59, 0.8);
+      outline-offset: 3px;
+      border-radius: 6px;
+      background-color: rgba(160, 82, 59, 0.06);
+      cursor: text;
+    }
+    body.edit-mode .hero-card [contenteditable="true"] {
+      outline: 1.5px dashed rgba(255, 255, 255, 0.65);
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        color: #111111 !important;
+      }
+      header, aside, .no-print {
+        display: none !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .layout-grid {
+        display: block !important;
+      }
+      .surface-card, .hero-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+        margin-bottom: 16px !important;
+      }
+      .hero-card {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body data-palette="emerald" class="min-h-screen antialiased selection:bg-[#A0523B]/20">
+
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[var(--bg-page)]/90 border-b border-[var(--border-color)]">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 py-2.5 sm:h-16 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold text-sm shadow-sm shrink-0" style="background-color: var(--primary);">
+          R
+        </div>
+        <span id="ui_brandTitle" class="font-bold text-xs sm:text-sm tracking-wider uppercase">LEBENSLAUF</span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap justify-end">
+        <div id="statusBadge" class="hidden md:flex items-center gap-1.5 text-xs text-[var(--text-muted)] mr-1">
+          <svg id="statusSpinner" class="hidden w-3.5 h-3.5 animate-spin text-[var(--accent)]" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+          <span id="saveStatus">Änderungen gespeichert</span>
+        </div>
+
+        <div class="surface-card rounded-full p-0.5 flex items-center shadow-xs" role="tablist" aria-label="Выбор языка резюме / Sprachauswahl">
+          <button type="button" data-lang="de" class="lang-tab px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer btn-primary">
+            DE
+          </button>
+          <button type="button" data-lang="en" class="lang-tab px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-main)]">
+            EN
+          </button>
+          <button type="button" data-lang="ua" class="lang-tab px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-main)]">
+            UA
+          </button>
+          <button type="button" data-lang="ru" class="lang-tab px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-main)]">
+            RU
+          </button>
+        </div>
+
+        <button id="syncTransBtn" type="button" class="hidden px-3.5 py-2 rounded-full text-xs font-semibold bg-[#A0523B] text-white hover:opacity-90 flex items-center gap-1.5 shadow-xs cursor-pointer transition-all">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span id="ui_syncBtn">Übersetzung synchronisieren</span>
+        </button>
+
+        <button id="themeBtn" type="button" class="px-3.5 py-2 rounded-full text-xs font-medium surface-card hover:opacity-85 flex items-center gap-1.5 shadow-xs cursor-pointer">
+          <span class="w-3 h-3 rounded-full border border-current inline-block overflow-hidden relative">
+            <span class="absolute inset-y-0 left-0 w-1/2 bg-current"></span>
+          </span>
+          <span id="ui_themeBtn">Design</span>
+        </button>
+
+        <button id="colorBtn" type="button" class="px-3.5 py-2 rounded-full text-xs font-medium surface-card hover:opacity-85 flex items-center gap-1.5 shadow-xs cursor-pointer">
+          <span id="colorDot" class="w-2.5 h-2.5 rounded-full" style="background-color: var(--primary);"></span>
+          <span id="ui_colorBtn">Farbe</span>
+        </button>
+
+        <button id="editBtn" type="button" class="px-3.5 py-2 rounded-full text-xs font-medium surface-card hover:opacity-85 flex items-center gap-1.5 shadow-xs cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+          </svg>
+          <span id="editBtnText">Bearbeiten</span>
+        </button>
+
+        <button id="printBtn" type="button" class="px-4 py-2 rounded-full text-xs font-medium btn-primary flex items-center gap-1.5 shadow-sm cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          <span id="ui_printBtn">Drucken / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1280px] mx-auto px-4 sm:px-6 py-7 sm:py-10">
+    <div class="layout-grid grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-6 lg:gap-8 items-start">
+
+      <aside class="lg:sticky lg:top-24 surface-card rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.03)]">
+        <div id="ui_contentsTitle" class="text-[11px] font-bold uppercase accent-label mb-4">
+          INHALT
+        </div>
+        <nav class="flex flex-row lg:flex-col gap-2 lg:gap-3 overflow-x-auto pb-2 lg:pb-0 text-sm">
+          <a href="#about" id="ui_navAbout" class="nav-link whitespace-nowrap px-2.5 py-1.5 lg:px-0 lg:py-0.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors">Über mich</a>
+          <a href="#experience" id="ui_navExp" class="nav-link whitespace-nowrap px-2.5 py-1.5 lg:px-0 lg:py-0.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors">Erfahrung</a>
+          <a href="#skills" id="ui_navSkills" class="nav-link whitespace-nowrap px-2.5 py-1.5 lg:px-0 lg:py-0.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors">Kompetenzen</a>
+          <a href="#projects" id="ui_navProjects" class="nav-link whitespace-nowrap px-2.5 py-1.5 lg:px-0 lg:py-0.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors">Projekte</a>
+          <a href="#education" id="ui_navEdu" class="nav-link whitespace-nowrap px-2.5 py-1.5 lg:px-0 lg:py-0.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors">Ausbildung</a>
+          <a href="#contacts" id="ui_navContacts" class="nav-link whitespace-nowrap px-2.5 py-1.5 lg:px-0 lg:py-0.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors">Kontakt</a>
+        </nav>
+
+        <div class="hidden lg:block border-t border-[var(--border-color)] my-5"></div>
+        <p id="ui_sidebarHint" class="hidden lg:block text-xs leading-relaxed text-[var(--text-muted)]">
+          Klicken Sie auf „Bearbeiten“, um Texte anzupassen. Beim Wechsel der Sprache (DE / EN / UA / RU) werden Ihre Änderungen fachgerecht übersetzt.
+        </p>
+
+        <button id="resetBtn" type="button" class="mt-4 w-full py-2 px-3 rounded-xl text-xs font-medium border border-[var(--border-color)] text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors cursor-pointer">
+          <span id="ui_resetBtn">Zurücksetzen</span>
+        </button>
+      </aside>
+
+      <div class="space-y-6 sm:space-y-7 min-w-0">
+
+        <section class="hero-card rounded-[28px] p-7 sm:p-10 text-white relative overflow-hidden shadow-sm">
+          <div class="pointer-events-none absolute -right-16 -top-20 w-[380px] h-[380px] rounded-full border-[28px] border-white/[0.04]"></div>
+          <div class="pointer-events-none absolute right-6 -top-10 w-[260px] h-[260px] rounded-full border-[20px] border-white/[0.03]"></div>
+
+          <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div class="flex-1 min-w-0">
+              <div data-key="hero_badge" class="editable-field text-[11px] font-bold uppercase hero-accent-label mb-3">
+                BERUFSPROFIL
+              </div>
+
+              <h1 data-key="hero_name" class="editable-field font-serif-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-3">
+                Yehor Stiahin
+              </h1>
+
+              <p data-key="hero_role" class="editable-field text-base sm:text-lg text-white/85 font-normal leading-relaxed max-w-2xl">
+                Jurist (15 Jahre Erfahrung) / Fachkraft für Büromanagement, Personalwesen &amp; Lohnbuchhaltung
+              </p>
+            </div>
+
+            <div class="flex flex-col items-center shrink-0">
+              <div class="relative w-36 h-36 sm:w-40 sm:h-40 rounded-full border border-white/25 p-1.5 flex items-center justify-center">
+                <div id="photoContainer" class="w-full h-full rounded-full border border-white/15 bg-white/[0.04] overflow-hidden flex items-center justify-center relative">
+                  <img id="profilePhoto" src="" alt="Foto" class="hidden w-full h-full object-cover">
+                  <span id="photoPlaceholder" class="text-xs tracking-wider uppercase text-white/75 font-medium text-center px-2">
+                    IHR FOTO
+                  </span>
+                </div>
+              </div>
+
+              <div class="no-print flex items-center gap-2 -mt-3 relative z-20">
+                <label for="photoInput" id="ui_addPhotoBtn" class="px-3 py-1 rounded-full text-[11px] font-medium bg-[#142B23]/90 hover:bg-black/60 text-white border border-white/20 backdrop-blur-xs cursor-pointer transition-colors">
+                  Foto hinzufügen
+                </label>
+                <button id="photoAdjustBtn" type="button" class="px-3 py-1 rounded-full text-[11px] font-medium bg-[#142B23]/90 hover:bg-black/60 text-white border border-white/20 backdrop-blur-xs cursor-pointer transition-colors">
+                  <span id="ui_adjustPhotoBtn">Anpassen</span>
+                </button>
+                <input id="photoInput" type="file" accept="image/*" class="hidden">
+              </div>
+            </div>
+          </div>
+
+          <div class="relative z-10 border-t border-white/15 mt-8 pt-5 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-[13px] text-white/85">
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="text-[var(--accent-soft)]">↗</span>
+                <span data-key="hero_location" class="editable-field">Hanau, Deutschland</span>
+              </span>
+              <a id="cvEmailLink" href="mailto:lawyer1605@outlook.com" class="inline-flex items-center gap-1.5 underline decoration-white/35 hover:decoration-white text-white">
+                <span class="text-[var(--accent-soft)]">↗</span>
+                <span data-key="hero_email" class="editable-field">lawyer1605@outlook.com</span>
+              </a>
+              <a id="cvLinkedinLink" href="https://www.linkedin.com/in/yehor-stiahin-7018862a8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 underline decoration-white/35 hover:decoration-white text-white">
+                <span class="text-[var(--accent-soft)]">↗</span>
+                <span data-key="hero_link" class="editable-field">https://www.linkedin.com/in/yehor-stiahin-7018862a8</span>
+              </a>
+              <a id="cvPortfolioLink" href="./portfolio_yehor_stiahin_updated_6_3.html#lang=de" class="inline-flex items-center gap-1.5 underline decoration-white/35 hover:decoration-white text-white font-medium">
+                <span class="text-[var(--accent-soft)]">↗</span>
+                <span id="ui_portfolioNavLabel">Portfolio</span>
+              </a>
+              <a id="cvCardLink" href="./visitenkarte_yehor_stiahin_updated_8_3.html#lang=de" class="inline-flex items-center gap-1.5 underline decoration-white/35 hover:decoration-white text-white font-medium">
+                <span class="text-[var(--accent-soft)]">↗</span>
+                <span id="ui_cardNavLabel">Visitenkarte</span>
+              </a>
+            </div>
+
+            <div class="inline-flex items-center gap-2 font-medium text-white">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
+              <span data-key="hero_status" class="editable-field">Offen für Angebote</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" class="grid grid-cols-1 lg:grid-cols-[1.55fr_1fr] gap-6 scroll-mt-24">
+          <div class="surface-card rounded-[26px] p-7 sm:p-8 shadow-[0_4px_20px_rgb(0,0,0,0.02)]">
+            <div id="ui_aboutKicker" class="text-[11px] font-bold uppercase accent-label mb-2">KURZPROFIL</div>
+            <h2 id="ui_aboutHeading" class="font-serif-display text-2xl sm:text-[28px] font-bold mb-4">Über mich</h2>
+            <p data-key="about_text" class="editable-field text-sm sm:text-[15px] leading-relaxed text-[var(--text-muted)]">
+              Jurist mit 15 Jahren Berufserfahrung (Vertragsrecht, rechtliche Dokumentation, Prozessvertretung) und offizieller Anerkennung des Hochschulabschlusses in Deutschland (Zeugnisbewertung der ZAB). Ergänzend zertifiziert im Software-Testing (QA), mit Deutschkenntnissen auf dem Niveau B2 Beruf (telc) sowie aktueller Weiterbildung im Büromanagement, Personalwesen und der Lohn- und Gehaltsabrechnung bei der Digitalen Westfälischen. Verbindet juristische Präzision mit strukturierter Büroorganisation und modernen digitalen Tools.
+            </p>
+          </div>
+
+          <div class="surface-card rounded-[26px] p-7 sm:p-8 shadow-[0_4px_20px_rgb(0,0,0,0.02)]">
+            <div id="ui_metricsKicker" class="text-[11px] font-bold uppercase accent-label mb-4">IN ZAHLEN</div>
+            <div class="grid grid-cols-2 gap-3.5">
+              <div class="surface-subtle rounded-2xl p-4">
+                <div data-key="stat1_num" class="editable-field font-serif-display text-2xl sm:text-3xl font-bold text-[var(--accent)] mb-1">15+</div>
+                <div data-key="stat1_desc" class="editable-field text-xs text-[var(--text-muted)] leading-snug">Jahre juristische Erfahrung</div>
+              </div>
+              <div class="surface-subtle rounded-2xl p-4">
+                <div data-key="stat2_num" class="editable-field font-serif-display text-2xl sm:text-3xl font-bold text-[var(--accent)] mb-1">B2</div>
+                <div data-key="stat2_desc" class="editable-field text-xs text-[var(--text-muted)] leading-snug">Deutsch B2 Beruf</div>
+              </div>
+              <div class="surface-subtle rounded-2xl p-4">
+                <div data-key="stat3_num" class="editable-field font-serif-display text-2xl sm:text-3xl font-bold text-[var(--accent)] mb-1">3</div>
+                <div data-key="stat3_desc" class="editable-field text-xs text-[var(--text-muted)] leading-snug">Schwerpunkte: Recht, HR, QA</div>
+              </div>
+              <div class="surface-subtle rounded-2xl p-4">
+                <div data-key="stat4_num" class="editable-field font-serif-display text-2xl sm:text-3xl font-bold text-[var(--accent)] mb-1">100%</div>
+                <div data-key="stat4_desc" class="editable-field text-xs text-[var(--text-muted)] leading-snug">Präzision &amp; Termintreue</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="experience" class="pt-2 scroll-mt-24">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+            <div>
+              <div id="ui_expKicker" class="text-[11px] font-bold uppercase accent-label mb-1.5">WERDEGANG</div>
+              <h2 id="ui_expHeading" class="font-serif-display text-2xl sm:text-3xl font-bold">Berufserfahrung</h2>
+            </div>
+            <p id="ui_expSubtitle" class="text-xs text-[var(--text-muted)] sm:text-right max-w-xs">
+              Wesentliche Stationen der juristischen Praxis, Weiterbildung und Büroorganisation.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="surface-card rounded-[24px] p-6 sm:p-7 grid grid-cols-1 md:grid-cols-[180px_1fr] gap-3 md:gap-6">
+              <div data-key="exp1_period" class="editable-field text-xs font-bold text-[var(--accent)] pt-1">
+                2026 — heute
+              </div>
+              <div>
+                <h3 data-key="exp1_title" class="editable-field text-base sm:text-lg font-bold mb-1">
+                  Weiterbildung: Büromanagement, Personalwesen &amp; Lohnbuchhaltung
+                </h3>
+                <div data-key="exp1_company" class="editable-field text-xs font-medium text-[var(--text-muted)] mb-3">
+                  Digitale Westfälische · Deutschland
+                </div>
+                <p data-key="exp1_desc" class="editable-field text-sm leading-relaxed text-[var(--text-muted)]">
+                  Vertiefung deutscher Büroprozesse, Personalverwaltung, Lohn- und Gehaltsabrechnung sowie praktische Anwendung von MS Office 365, Outlook und Trello.
+                </p>
+              </div>
+            </div>
+
+            <div class="surface-card rounded-[24px] p-6 sm:p-7 grid grid-cols-1 md:grid-cols-[180px_1fr] gap-3 md:gap-6">
+              <div data-key="exp2_period" class="editable-field text-xs font-bold text-[var(--accent)] pt-1">
+                2008 — 2023
+              </div>
+              <div>
+                <h3 data-key="exp2_title" class="editable-field text-base sm:text-lg font-bold mb-1">
+                  Jurist / Leitender Rechtsberater
+                </h3>
+                <div data-key="exp2_company" class="editable-field text-xs font-medium text-[var(--text-muted)] mb-3">
+                  Juristische Praxis · Odessa, Ukraine
+                </div>
+                <p data-key="exp2_desc" class="editable-field text-sm leading-relaxed text-[var(--text-muted)]">
+                  15 Jahre rechtliche Betreuung von Unternehmen und Privatpersonen: Ausarbeitung und Prüfung von Verträgen, Erstellung von Schriftsätzen sowie gerichtliche Vertretung in allen Instanzen.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="skills" class="pt-2 scroll-mt-24">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+            <div>
+              <div id="ui_skillsKicker" class="text-[11px] font-bold uppercase accent-label mb-1.5">EXPERTISE</div>
+              <h2 id="ui_skillsHeading" class="font-serif-display text-2xl sm:text-3xl font-bold">Kompetenzen</h2>
+            </div>
+            <p id="ui_skillsSubtitle" class="text-xs text-[var(--text-muted)] sm:text-right max-w-xs">
+              Qualifikationen, belegt durch Berufspraxis, Zertifikate und Zeugnisbewertung.
+            </p>
+          </div>
+
+          <div class="surface-card rounded-[24px] p-6 sm:p-7">
+            <div id="skillsContainer" class="flex flex-wrap gap-2.5"></div>
+
+            <div id="addSkillForm" class="hidden mt-4 pt-4 border-t border-[var(--border-color)] flex flex-wrap items-center gap-2">
+              <input id="newSkillInput" type="text" placeholder="Neue Kompetenz..." class="px-3.5 py-2 rounded-full text-xs border border-[var(--border-color)] bg-transparent focus:outline-none focus:border-[var(--accent)] min-w-[220px]">
+              <button id="addSkillBtn" type="button" class="px-4 py-2 rounded-full text-xs font-medium btn-primary cursor-pointer">
+                <span id="ui_addSkillBtn">+ Hinzufügen</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" class="pt-2 scroll-mt-24">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+            <div>
+              <div id="ui_projectsKicker" class="text-[11px] font-bold uppercase accent-label mb-1.5">AUSGEWÄHLT</div>
+              <h2 id="ui_projectsHeading" class="font-serif-display text-2xl sm:text-3xl font-bold">Projekte</h2>
+            </div>
+
+            <div class="no-print flex items-center gap-1.5" id="projectFilters">
+              <button data-filter="all" type="button" id="ui_filterAll" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-medium btn-primary cursor-pointer transition-colors">
+                Alle
+              </button>
+              <button data-filter="work" type="button" id="ui_filterWork" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium surface-card text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors">
+                Arbeit
+              </button>
+              <button data-filter="personal" type="button" id="ui_filterPersonal" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium surface-card text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors">
+                Privat
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <article data-category="work" class="project-card surface-card rounded-[24px] p-6 sm:p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-serif-display text-xl font-bold text-[var(--accent)]">01</span>
+                  <span class="ui-tag-work text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">ARBEIT</span>
+                </div>
+                <h3 data-key="proj1_title" class="editable-field text-base font-bold mb-2">
+                  Vertrags- und Prozesspraxis
+                </h3>
+                <p data-key="proj1_desc" class="editable-field text-sm text-[var(--text-muted)] leading-relaxed mb-5">
+                  Umfassende rechtliche Begleitung von Handelsgeschäften, Vertragsprüfung sowie erfolgreiche Vertretung von Mandanten vor Wirtschafts- und Zivilgerichten.
+                </p>
+              </div>
+              <a id="proj1PortfolioAnchor" href="./portfolio_yehor_stiahin_updated_6_3.html#lang=de" class="text-xs font-semibold text-[var(--accent)] inline-flex items-center gap-1 hover:underline">
+                <span data-key="proj1_link" class="editable-field">Juristisches Portfolio</span>
+                <span>↗</span>
+              </a>
+            </article>
+
+            <article data-category="work" class="project-card surface-card rounded-[24px] p-6 sm:p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-serif-display text-xl font-bold text-[var(--accent)]">02</span>
+                  <span class="ui-tag-work text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">ARBEIT</span>
+                </div>
+                <h3 data-key="proj2_title" class="editable-field text-base font-bold mb-2">
+                  Büro- und HR-Prozesse (Deutschland)
+                </h3>
+                <p data-key="proj2_desc" class="editable-field text-sm text-[var(--text-muted)] leading-relaxed mb-5">
+                  Praxisnahe Anwendung deutscher Standards in der Personalverwaltung, Zeiterfassung, Lohnabrechnung und digitalen Bürokommunikation.
+                </p>
+              </div>
+              <a id="proj2PortfolioAnchor" href="./portfolio_yehor_stiahin_updated_6_3.html#lang=de" class="text-xs font-semibold text-[var(--accent)] inline-flex items-center gap-1 hover:underline">
+                <span data-key="proj2_link" class="editable-field">Digitale Westfälische / Praxis</span>
+                <span>↗</span>
+              </a>
+            </article>
+
+            <article data-category="personal" class="project-card surface-card rounded-[24px] p-6 sm:p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-serif-display text-xl font-bold text-[var(--accent)]">03</span>
+                  <span class="ui-tag-personal text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">PRIVAT</span>
+                </div>
+                <h3 data-key="proj3_title" class="editable-field text-base font-bold mb-2">
+                  Zertifizierung im Software-Testing
+                </h3>
+                <p data-key="proj3_desc" class="editable-field text-sm text-[var(--text-muted)] leading-relaxed mb-5">
+                  Qualifizierung in der Software-Qualitätssicherung (QA): Erstellung von Testfällen, Fehlerdokumentation (Bug-Tracking), Anforderungsanalyse und Prüfung von Nutzerabläufen.
+                </p>
+              </div>
+              <a id="proj3PortfolioAnchor" href="./portfolio_yehor_stiahin_updated_6_3.html#lang=de" class="text-xs font-semibold text-[var(--accent)] inline-flex items-center gap-1 hover:underline">
+                <span data-key="proj3_link" class="editable-field">QA-Zertifikat (2022)</span>
+                <span>↗</span>
+              </a>
+            </article>
+
+            <article data-category="personal" class="project-card surface-card rounded-[24px] p-6 sm:p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-serif-display text-xl font-bold text-[var(--accent)]">04</span>
+                  <span class="ui-tag-personal text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">PRIVAT</span>
+                </div>
+                <h3 data-key="proj4_title" class="editable-field text-base font-bold mb-2">
+                  Anerkennung der Hochschulabschlüsse (ZAB)
+                </h3>
+                <p data-key="proj4_desc" class="editable-field text-sm text-[var(--text-muted)] leading-relaxed mb-5">
+                  Offizielle Gleichwertigkeitsfeststellung der Abschlüsse Bachelor und Spezialist der Rechtswissenschaften mit einem deutschen Hochschulabschluss (Zeugnisbewertung).
+                </p>
+              </div>
+              <a id="proj4PortfolioAnchor" href="./portfolio_yehor_stiahin_updated_6_3.html#lang=de" class="text-xs font-semibold text-[var(--accent)] inline-flex items-center gap-1 hover:underline">
+                <span data-key="proj4_link" class="editable-field">ZAB-Zeugnisbewertung</span>
+                <span>↗</span>
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <section id="education" class="pt-2 scroll-mt-24">
+          <div class="mb-5">
+            <div id="ui_eduKicker" class="text-[11px] font-bold uppercase accent-label mb-1.5">BILDUNG &amp; ENTWICKLUNG</div>
+            <h2 id="ui_eduHeading" class="font-serif-display text-2xl sm:text-3xl font-bold">Ausbildung</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="surface-card rounded-[24px] p-6 sm:p-7">
+              <h3 data-key="edu1_title" class="editable-field text-base font-bold mb-1.5">
+                Staatliche Universität für Innere Angelegenheiten Odessa
+              </h3>
+              <p data-key="edu1_desc" class="editable-field text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                Spezialist &amp; Bachelor der Rechtswissenschaften · 2008 (anerkannt durch die ZAB in Deutschland)
+              </p>
+            </div>
+
+            <div class="surface-card rounded-[24px] p-6 sm:p-7">
+              <h3 data-key="edu2_title" class="editable-field text-base font-bold mb-1.5">
+                Digitale Westfälische &amp; VHS Hanau
+              </h3>
+              <p data-key="edu2_desc" class="editable-field text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                Weiterbildung: Büro-/Personalmanagement &amp; Lohnbuchhaltung · 2026–2027; telc Deutsch B2 Beruf · 2026; Software-Tester-Zertifikat · 2022
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="contacts" class="pt-2 scroll-mt-24">
+          <div class="surface-card rounded-[24px] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div id="ui_contactsKicker" class="text-[11px] font-bold uppercase accent-label mb-1">KONTAKT</div>
+              <p data-key="contacts_info" class="editable-field text-sm text-[var(--text-muted)]">
+                Hanau, Deutschland · E-Mail: lawyer1605@outlook.com · Verfügbar für Büro- und Hybridarbeit.
+              </p>
+            </div>
+            <div class="no-print flex flex-wrap items-center gap-2 shrink-0">
+              <a id="contactsPortfolioBtn" href="./portfolio_yehor_stiahin_updated_6_3.html#lang=de" class="px-4 py-2 rounded-full text-xs font-medium btn-primary hover:opacity-90">
+                <span id="ui_contactsPortfolioBtn">Portfolio ↗</span>
+              </a>
+              <a id="contactsCardBtn" href="./visitenkarte_yehor_stiahin_updated_8_3.html#lang=de" class="px-4 py-2 rounded-full text-xs font-medium border border-[var(--border-color)] hover:opacity-85">
+                <span id="ui_contactsCardBtn">Visitenkarte ↗</span>
+              </a>
+              <button id="copyEmailBtn" type="button" class="px-4 py-2 rounded-full text-xs font-medium surface-subtle hover:opacity-80 transition-opacity cursor-pointer">
+                <span id="ui_copyEmailBtn">E-Mail kopieren</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <footer class="border-t border-[var(--border-color)] pt-6 pb-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+          <div data-key="footer_copy" class="editable-field">© 2026 Yehor Stiahin</div>
+          <div data-key="footer_note" class="editable-field">Vielen Dank für Ihr Interesse — ich freue mich auf ein Kennenlernen.</div>
+        </footer>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="photoModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl p-6 max-w-sm w-full shadow-xl">
+      <h3 id="ui_photoModalTitle" class="font-serif-display text-xl font-bold mb-2">Foto anpassen</h3>
+      <p id="ui_photoModalDesc" class="text-xs text-[var(--text-muted)] mb-4">Sie können den Bildausschnitt vergrößern oder das Foto entfernen.</p>
+
+      <label class="block text-xs font-medium mb-1.5"><span id="ui_zoomWord">Zoom</span>: <span id="zoomLabel">100%</span></label>
+      <input id="photoZoomRange" type="range" min="100" max="180" value="100" class="w-full mb-5 accent-[#183A32]">
+
+      <div class="flex items-center justify-between gap-2">
+        <button id="removePhotoBtn" type="button" class="px-3.5 py-2 rounded-full text-xs font-medium text-red-600 hover:bg-red-500/10 cursor-pointer">
+          <span id="ui_removePhotoBtn">Foto entfernen</span>
+        </button>
+        <button id="closePhotoModalBtn" type="button" class="px-4 py-2 rounded-full text-xs font-medium btn-primary cursor-pointer">
+          <span id="ui_doneBtn">Fertig</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full text-xs font-medium text-white shadow-lg opacity-0 pointer-events-none transition-opacity duration-200" style="background-color: var(--primary);">
+    Hinweis
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'yehor_stiahin_resume_multilang_v5';
+      const SHARED_PROFILE_KEY = 'yehor_stiahin_shared_profile_v1';
+      const SUPPORTED_LANGS = ['de', 'en', 'ua', 'ru'];
+      const CANONICAL_EMAIL = 'lawyer1605@outlook.com';
+      const CANONICAL_LINKEDIN = 'https://www.linkedin.com/in/yehor-stiahin-7018862a8';
+      const PORTFOLIO_FILE = './portfolio_yehor_stiahin_updated_6_3.html';
+      const CARD_FILE = './visitenkarte_yehor_stiahin_updated_8_3.html';
+
+      function normalizeEmail(val) {
+        const clean = (val || '').replace(/^mailto:/i, '').trim();
+        if (!clean || clean.includes('example.com') || !clean.includes('@')) return CANONICAL_EMAIL;
+        return clean;
+      }
+      function normalizeUrl(val) {
+        const raw = (val || '').trim() || CANONICAL_LINKEDIN;
+        return /^https?:\/\//i.test(raw) ? raw : `https://${raw.replace(/^\/+/, '')}`;
+      }
+      const PALETTES = ['emerald', 'navy', 'burgundy', 'slate'];
+
+      const UI_STRINGS = {
+        de: {
+          brandTitle: 'LEBENSLAUF',
+          saved: 'Änderungen gespeichert',
+          saving: 'Speichern...',
+          translating: 'Übersetzung wird synchronisiert...',
+          translated: 'Übersetzung synchronisiert',
+          translateErr: 'Lokal gespeichert (Übersetzungsfehler)',
+          syncBtn: 'Übersetzung synchronisieren',
+          themeBtn: 'Design',
+          colorBtn: 'Farbe',
+          editBtn: 'Bearbeiten',
+          editDone: 'Fertig',
+          printBtn: 'Drucken / PDF',
+          contentsTitle: 'INHALT',
+          navAbout: 'Über mich',
+          navExp: 'Erfahrung',
+          navSkills: 'Kompetenzen',
+          navProjects: 'Projekte',
+          navEdu: 'Ausbildung',
+          navContacts: 'Kontakt',
+          portfolioNavLabel: 'Portfolio',
+          cardNavLabel: 'Visitenkarte',
+          sidebarHint: 'Klicken Sie auf „Bearbeiten“, um Texte anzupassen. Beim Wechsel der Sprache (DE / EN / UA / RU) werden Ihre Änderungen fachgerecht übersetzt.',
+          resetBtn: 'Zurücksetzen',
+          photoPlaceholder: 'IHR FOTO',
+          addPhotoBtn: 'Foto hinzufügen',
+          adjustPhotoBtn: 'Anpassen',
+          aboutKicker: 'KURZPROFIL',
+          aboutHeading: 'Über mich',
+          metricsKicker: 'IN ZAHLEN',
+          expKicker: 'WERDEGANG',
+          expHeading: 'Berufserfahrung',
+          expSubtitle: 'Wesentliche Stationen der juristischen Praxis, Weiterbildung und Büroorganisation.',
+          skillsKicker: 'EXPERTISE',
+          skillsHeading: 'Kompetenzen',
+          skillsSubtitle: 'Qualifikationen, belegt durch Berufspraxis, Zertifikate und Zeugnisbewertung.',
+          newSkillPlaceholder: 'Neue Kompetenz...',
+          addSkillBtn: '+ Hinzufügen',
+          projectsKicker: 'AUSGEWÄHLT',
+          projectsHeading: 'Projekte',
+          filterAll: 'Alle',
+          filterWork: 'Arbeit',
+          filterPersonal: 'Privat',
+          tagWork: 'ARBEIT',
+          tagPersonal: 'PRIVAT',
+          eduKicker: 'BILDUNG & ENTWICKLUNG',
+          eduHeading: 'Ausbildung',
+          contactsKicker: 'KONTAKT',
+          copyEmailBtn: 'E-Mail kopieren',
+          photoModalTitle: 'Foto anpassen',
+          photoModalDesc: 'Sie können den Bildausschnitt vergrößern oder das Foto entfernen.',
+          zoomWord: 'Zoom',
+          removePhotoBtn: 'Foto entfernen',
+          doneBtn: 'Fertig',
+          toastEditOn: 'Bearbeitungsmodus aktiviert',
+          toastCopied: 'E-Mail kopiert: ',
+          toastReset: 'Auf Standardwerte zurückgesetzt'
+        },
+        en: {
+          brandTitle: 'PERSONAL RESUME',
+          saved: 'Changes saved',
+          saving: 'Saving...',
+          translating: 'Syncing translation...',
+          translated: 'Translation synchronized',
+          translateErr: 'Saved locally (translation error)',
+          syncBtn: 'Sync Translation',
+          themeBtn: 'Theme',
+          colorBtn: 'Color',
+          editBtn: 'Edit',
+          editDone: 'Done',
+          printBtn: 'Print / PDF',
+          contentsTitle: 'CONTENTS',
+          navAbout: 'About Me',
+          navExp: 'Experience',
+          navSkills: 'Skills',
+          navProjects: 'Projects',
+          navEdu: 'Education',
+          navContacts: 'Contacts',
+          portfolioNavLabel: 'Portfolio',
+          cardNavLabel: 'Business Card',
+          sidebarHint: 'Click "Edit" to modify text. Switching language tabs (DE / EN / UA / RU) automatically translates your latest edits with authentic terminology.',
+          resetBtn: 'Reset to default',
+          photoPlaceholder: 'YOUR PHOTO',
+          addPhotoBtn: 'Add photo',
+          adjustPhotoBtn: 'Adjust',
+          aboutKicker: 'SUMMARY',
+          aboutHeading: 'About Me',
+          metricsKicker: 'KEY METRICS',
+          expKicker: 'CAREER PATH',
+          expHeading: 'Work Experience',
+          expSubtitle: 'Key milestones in legal practice, retraining, and administrative operations.',
+          skillsKicker: 'EXPERTISE',
+          skillsHeading: 'Skills',
+          skillsSubtitle: 'Competencies backed by hands-on experience, certifications, and degree recognition.',
+          newSkillPlaceholder: 'New skill...',
+          addSkillBtn: '+ Add Skill',
+          projectsKicker: 'FEATURED',
+          projectsHeading: 'Projects',
+          filterAll: 'All',
+          filterWork: 'Work',
+          filterPersonal: 'Personal',
+          tagWork: 'WORK',
+          tagPersonal: 'PERSONAL',
+          eduKicker: 'BACKGROUND & GROWTH',
+          eduHeading: 'Education',
+          contactsKicker: 'CONTACTS',
+          copyEmailBtn: 'Copy Email',
+          photoModalTitle: 'Adjust Photo',
+          photoModalDesc: 'Zoom in on your photo or remove the current image.',
+          zoomWord: 'Zoom',
+          removePhotoBtn: 'Remove photo',
+          doneBtn: 'Done',
+          toastEditOn: 'Edit mode enabled',
+          toastCopied: 'Email copied: ',
+          toastReset: 'Reset to original content'
+        },
+        ua: {
+          brandTitle: 'ОСОБИСТЕ РЕЗЮМЕ',
+          saved: 'Зміни збережено',
+          saving: 'Збереження...',
+          translating: 'Переклад на інші мови...',
+          translated: 'Переклад синхронізовано',
+          translateErr: 'Збережено локально (помилка автоперекладу)',
+          syncBtn: 'Перекласти зміни',
+          themeBtn: 'Тема',
+          colorBtn: 'Колір',
+          editBtn: 'Редагувати',
+          editDone: 'Готово',
+          printBtn: 'Друк / PDF',
+          contentsTitle: 'ЗМІСТ',
+          navAbout: 'Про мене',
+          navExp: 'Досвід',
+          navSkills: 'Навички',
+          navProjects: 'Проєкти',
+          navEdu: 'Освіта',
+          navContacts: 'Контакти',
+          portfolioNavLabel: 'Портфоліо',
+          cardNavLabel: 'Візитівка',
+          sidebarHint: 'Натисніть «Редагувати», щоб змінити текст. Під час перемикання мови (DE / EN / UA / RU) ваші правки автоматично перекладуться зі збереженням термінології.',
+          resetBtn: 'Скинути до початкових',
+          photoPlaceholder: 'ВАШЕ ФОТО',
+          addPhotoBtn: 'Додати фото',
+          adjustPhotoBtn: 'Налаштувати',
+          aboutKicker: 'КОРОТКО',
+          aboutHeading: 'Про мене',
+          metricsKicker: 'У ЦИФРАХ',
+          expKicker: 'КАР’ЄРНИЙ ШЛЯХ',
+          expHeading: 'Досвід роботи',
+          expSubtitle: 'Ключові етапи професійної практики, перекваліфікації та правового супроводу.',
+          skillsKicker: 'ЕКСПЕРТИЗА',
+          skillsHeading: 'Навички',
+          skillsSubtitle: 'Компетенції, підтверджені практикою, сертифікатами та визнанням кваліфікації.',
+          newSkillPlaceholder: 'Нова навичка...',
+          addSkillBtn: '+ Додати навичку',
+          projectsKicker: 'ВИБРАНЕ',
+          projectsHeading: 'Проєкти',
+          filterAll: 'Усі',
+          filterWork: 'Робота',
+          filterPersonal: 'Особисті',
+          tagWork: 'РОБОТА',
+          tagPersonal: 'ОСОБИСТИЙ',
+          eduKicker: 'БАЗА І РОЗВИТОК',
+          eduHeading: 'Освіта',
+          contactsKicker: 'КОНТАКТИ',
+          copyEmailBtn: 'Скопіювати Email',
+          photoModalTitle: 'Налаштування фото',
+          photoModalDesc: 'Ви можете змінити масштаб зображення або видалити поточне фото.',
+          zoomWord: 'Масштаб',
+          removePhotoBtn: 'Видалити фото',
+          doneBtn: 'Готово',
+          toastEditOn: 'Режим редагування увімкнено',
+          toastCopied: 'Email скопійовано: ',
+          toastReset: 'Дані скинуто до початкових'
+        },
+        ru: {
+          brandTitle: 'ЛИЧНОЕ РЕЗЮМЕ',
+          saved: 'Изменения сохранены',
+          saving: 'Сохранение...',
+          translating: 'Перевод на другие языки...',
+          translated: 'Перевод синхронизирован',
+          translateErr: 'Сохранено локально (ошибка автоперевода)',
+          syncBtn: 'Перевести изменения',
+          themeBtn: 'Тема',
+          colorBtn: 'Цвет',
+          editBtn: 'Редактировать',
+          editDone: 'Готово',
+          printBtn: 'Печать / PDF',
+          contentsTitle: 'СОДЕРЖАНИЕ',
+          navAbout: 'Обо мне',
+          navExp: 'Опыт',
+          navSkills: 'Навыки',
+          navProjects: 'Проекты',
+          navEdu: 'Образование',
+          navContacts: 'Контакты',
+          portfolioNavLabel: 'Портфолио',
+          cardNavLabel: 'Визитка',
+          sidebarHint: 'Нажмите «Редактировать», чтобы изменить текст. При переключении языка (DE / EN / UA / RU) ваши правки автоматически переведутся с сохранением терминологии.',
+          resetBtn: 'Сбросить к исходным',
+          photoPlaceholder: 'ВАШЕ ФОТО',
+          addPhotoBtn: 'Добавить фото',
+          adjustPhotoBtn: 'Настроить',
+          aboutKicker: 'КОРОТКО',
+          aboutHeading: 'Обо мне',
+          metricsKicker: 'В ЦИФРАХ',
+          expKicker: 'КАРЬЕРНЫЙ ПУТЬ',
+          expHeading: 'Опыт работы',
+          expSubtitle: 'Ключевые этапы профессиональной практики, переквалификации и правового сопровождения.',
+          skillsKicker: 'ЭКСПЕРТИЗА',
+          skillsHeading: 'Навыки',
+          skillsSubtitle: 'Компетенции, подтверждённые практикой, сертификатами и признанием квалификации.',
+          newSkillPlaceholder: 'Новый навык...',
+          addSkillBtn: '+ Добавить навык',
+          projectsKicker: 'ИЗБРАННОЕ',
+          projectsHeading: 'Проекты',
+          filterAll: 'Все',
+          filterWork: 'Работа',
+          filterPersonal: 'Личные',
+          tagWork: 'РАБОТА',
+          tagPersonal: 'ЛИЧНЫЙ',
+          eduKicker: 'БАЗА И РАЗВИТИЕ',
+          eduHeading: 'Образование',
+          contactsKicker: 'КОНТАКТЫ',
+          copyEmailBtn: 'Скопировать Email',
+          photoModalTitle: 'Настройка фото',
+          photoModalDesc: 'Вы можете изменить масштаб изображения или удалить текущее фото.',
+          zoomWord: 'Масштаб',
+          removePhotoBtn: 'Удалить фото',
+          doneBtn: 'Готово',
+          toastEditOn: 'Режим редактирования включён',
+          toastCopied: 'Email скопирован: ',
+          toastReset: 'Данные сброшены к исходным'
+        }
+      };
+
+      const DEFAULT_CONTENT = {
+        de: {
+          fields: {
+            hero_badge: 'BERUFSPROFIL',
+            hero_name: 'Yehor Stiahin',
+            hero_role: 'Jurist (15 Jahre Erfahrung) / Fachkraft für Büromanagement, Personalwesen & Lohnbuchhaltung',
+            hero_location: 'Hanau, Deutschland',
+            hero_email: CANONICAL_EMAIL,
+            hero_link: CANONICAL_LINKEDIN,
+            hero_status: 'Offen für Angebote',
+            about_text: 'Jurist mit 15 Jahren Berufserfahrung (Vertragsrecht, rechtliche Dokumentation, Prozessvertretung) und offizieller Anerkennung des Hochschulabschlusses in Deutschland (Zeugnisbewertung der ZAB). Ergänzend zertifiziert im Software-Testing (QA), mit Deutschkenntnissen auf dem Niveau B2 Beruf (telc) sowie aktueller Weiterbildung im Büromanagement, Personalwesen und der Lohn- und Gehaltsabrechnung bei der Digitalen Westfälischen. Verbindet juristische Präzision mit strukturierter Büroorganisation und modernen digitalen Tools.',
+            stat1_num: '15+',
+            stat1_desc: 'Jahre juristische Erfahrung',
+            stat2_num: 'B2',
+            stat2_desc: 'Deutsch B2 Beruf',
+            stat3_num: '3',
+            stat3_desc: 'Schwerpunkte: Recht, HR, QA',
+            stat4_num: '100%',
+            stat4_desc: 'Präzision & Termintreue',
+            exp1_period: '2026 — heute',
+            exp1_title: 'Weiterbildung: Büromanagement, Personalwesen & Lohnbuchhaltung',
+            exp1_company: 'Digitale Westfälische · Deutschland',
+            exp1_desc: 'Vertiefung deutscher Büroprozesse, Personalverwaltung, Lohn- und Gehaltsabrechnung sowie praktische Anwendung von MS Office 365, Outlook und Trello.',
+            exp2_period: '2008 — 2023',
+            exp2_title: 'Jurist / Leitender Rechtsberater',
+            exp2_company: 'Juristische Praxis · Odessa, Ukraine',
+            exp2_desc: '15 Jahre rechtliche Betreuung von Unternehmen und Privatpersonen: Ausarbeitung und Prüfung von Verträgen, Erstellung von Schriftsätzen sowie gerichtliche Vertretung in allen Instanzen.',
+            proj1_title: 'Vertrags- und Prozesspraxis',
+            proj1_desc: 'Umfassende rechtliche Begleitung von Handelsgeschäften, Vertragsprüfung sowie erfolgreiche Vertretung von Mandanten vor Wirtschafts- und Zivilgerichten.',
+            proj1_link: 'Juristisches Portfolio',
+            proj2_title: 'Büro- und HR-Prozesse (Deutschland)',
+            proj2_desc: 'Praxisnahe Anwendung deutscher Standards in der Personalverwaltung, Zeiterfassung, Lohnabrechnung und digitalen Bürokommunikation.',
+            proj2_link: 'Digitale Westfälische / Praxis',
+            proj3_title: 'Zertifizierung im Software-Testing',
+            proj3_desc: 'Qualifizierung in der Software-Qualitätssicherung (QA): Erstellung von Testfällen, Fehlerdokumentation (Bug-Tracking), Anforderungsanalyse und Prüfung von Nutzerabläufen.',
+            proj3_link: 'QA-Zertifikat (2022)',
+            proj4_title: 'Anerkennung der Hochschulabschlüsse (ZAB)',
+            proj4_desc: 'Offizielle Gleichwertigkeitsfeststellung der Abschlüsse Bachelor und Spezialist der Rechtswissenschaften mit einem deutschen Hochschulabschluss (Zeugnisbewertung).',
+            proj4_link: 'ZAB-Zeugnisbewertung',
+            edu1_title: 'Staatliche Universität für Innere Angelegenheiten Odessa',
+            edu1_desc: 'Spezialist & Bachelor der Rechtswissenschaften · 2008 (anerkannt durch die ZAB in Deutschland)',
+            edu2_title: 'Digitale Westfälische & VHS Hanau',
+            edu2_desc: 'Weiterbildung: Büro-/Personalmanagement & Lohnbuchhaltung · 2026–2027; telc Deutsch B2 Beruf · 2026; Software-Tester-Zertifikat · 2022',
+            contacts_info: 'Hanau, Deutschland · E-Mail: lawyer1605@outlook.com · Verfügbar für Büro- und Hybridarbeit.',
+            footer_copy: '© 2026 Yehor Stiahin',
+            footer_note: 'Vielen Dank für Ihr Interesse — ich freue mich auf ein Kennenlernen.'
+          },
+          skills: [
+            'Vertragsrecht',
+            'Rechtsprüfung',
+            'Personalverwaltung',
+            'Lohn- und Gehaltsabrechnung',
+            'Software-Testing (QA)',
+            'MS Office 365 & Excel',
+            'Deutsch · B2 Beruf',
+            'Ukrainisch & Russisch · Muttersprache'
+          ]
+        },
+        en: {
+          fields: {
+            hero_badge: 'PROFESSIONAL PROFILE',
+            hero_name: 'Yehor Stiahin',
+            hero_role: 'Lawyer (15 Years Experience) / Office Administration, HR & Payroll Specialist',
+            hero_location: 'Hanau, Germany',
+            hero_email: CANONICAL_EMAIL,
+            hero_link: CANONICAL_LINKEDIN,
+            hero_status: 'Open to opportunities',
+            about_text: 'Lawyer with 15 years of legal experience (contract practice, legal documentation, court representation) and official academic degree recognition in Germany (Zeugnisbewertung by ZAB). Additionally certified in Software Testing (QA), fluent in German at B2 Beruf level (telc), and completing specialized retraining in Office Administration, HR, and Payroll Accounting at Digitale Westfälische. Combines legal precision with structured organizational workflows and modern digital office tools.',
+            stat1_num: '15+',
+            stat1_desc: 'Years legal experience',
+            stat2_num: 'B2',
+            stat2_desc: 'German B2 Beruf',
+            stat3_num: '3',
+            stat3_desc: 'Core areas: Law, HR, QA',
+            stat4_num: '100%',
+            stat4_desc: 'Accuracy & deadline focus',
+            exp1_period: '2026 — present',
+            exp1_title: 'Retraining: Office Management, HR & Payroll Accounting',
+            exp1_company: 'Digitale Westfälische · Germany',
+            exp1_desc: 'Mastering German office workflows, HR administration, payroll accounting (Lohn- und Gehaltsabrechnung), and hands-on operations with MS Office 365, Outlook, and Trello.',
+            exp2_period: '2008 — 2023',
+            exp2_title: 'Lawyer / Senior Legal Counsel',
+            exp2_company: 'Legal Practice · Odesa, Ukraine',
+            exp2_desc: '15 years of comprehensive legal support for corporate and private clients: drafting and auditing contracts, preparing litigation documents, and representing clients across all court levels.',
+            proj1_title: 'Contract & Litigation Practice',
+            proj1_desc: 'End-to-end legal support for commercial transactions, contract compliance audits, and successful client representation in commercial and civil courts.',
+            proj1_link: 'Legal Portfolio',
+            proj2_title: 'Office & HR Workflows (Germany)',
+            proj2_desc: 'Practical implementation of German HR administration standards, time tracking, payroll processing, and structured digital office communication.',
+            proj2_link: 'Digitale Westfälische / Practice',
+            proj3_title: 'Software Testing Certification',
+            proj3_desc: 'Training in Software Quality Assurance (QA): designing test cases, bug tracking, requirements analysis, and end-to-end user scenario verification.',
+            proj3_link: 'QA Certificate (2022)',
+            proj4_title: 'Academic Degree Recognition in Germany (ZAB)',
+            proj4_desc: 'Official Statement of Comparability confirming Bachelor and Specialist of Laws degrees equivalence to German university qualifications (Zeugnisbewertung).',
+            proj4_link: 'Official ZAB Statement',
+            edu1_title: 'Odesa State University of Internal Affairs',
+            edu1_desc: 'Specialist & Bachelor of Laws · 2008 (officially recognized by ZAB in Germany)',
+            edu2_title: 'Digitale Westfälische & VHS Hanau',
+            edu2_desc: 'Retraining: Office/HR Management & Payroll · 2026–2027; telc Deutsch B2 Beruf · 2026; Software Tester Certificate · 2022',
+            contacts_info: 'Hanau, Germany · Email: lawyer1605@outlook.com · Available for on-site and hybrid roles.',
+            footer_copy: '© 2026 Yehor Stiahin',
+            footer_note: 'Thank you for your time — looking forward to connecting.'
+          },
+          skills: [
+            'Contract Law',
+            'Legal Audit',
+            'HR Administration',
+            'Payroll Accounting',
+            'Software Testing (QA)',
+            'MS Office 365 & Excel',
+            'German · B2 Beruf',
+            'Ukrainian & Russian · Native'
+          ]
+        },
+        ua: {
+          fields: {
+            hero_badge: 'ПРОФЕСІЙНИЙ ПРОФІЛЬ',
+            hero_name: 'Єгор Стягін',
+            hero_role: 'Юрист (15 років досвіду) / Фахівець з офісного адміністрування, HR та розрахунку заробітної плати',
+            hero_location: 'Ханау, Німеччина',
+            hero_email: CANONICAL_EMAIL,
+            hero_link: CANONICAL_LINKEDIN,
+            hero_status: 'Відкритий до пропозицій',
+            about_text: 'Юрист із 15-річним досвідом роботи (договірна практика, правова документація, представництво в судах) та офіційним визнанням диплома в Німеччині (Zeugnisbewertung ZAB). Додатково сертифікований у тестуванні ПЗ, володію німецькою мовою на рівні B2 Beruf (telc) та проходжу перекваліфікацію з офісного адміністрування, HR і розрахунку заробітної плати в Digitale Westfälische. Поєдную юридичну точність, системний підхід і впевнене володіння сучасними цифровими офісними інструментами.',
+            stat1_num: '15+',
+            stat1_desc: 'років досвіду в юриспруденції',
+            stat2_num: 'B2',
+            stat2_desc: 'німецька мова Beruf',
+            stat3_num: '3',
+            stat3_desc: 'напрями: право, HR, QA',
+            stat4_num: '100%',
+            stat4_desc: 'точність і дотримання термінів',
+            exp1_period: '2026 — дотепер',
+            exp1_title: 'Підвищення кваліфікації: офісне управління, HR та розрахунок зарплати',
+            exp1_company: 'Digitale Westfälische · Німеччина',
+            exp1_desc: 'Опанування німецьких офісних процесів, кадрового діловодства, розрахунку заробітної плати (Lohn- und Gehaltsabrechnung), а також практична робота в MS Office 365, Outlook та Trello.',
+            exp2_period: '2008 — 2023',
+            exp2_title: 'Юрист / Провідний юрисконсульт',
+            exp2_company: 'Юридична практика · Одеса, Україна',
+            exp2_desc: '15 років правового супроводу бізнесу та громадян: розробка й експертиза договорів, підготовка процесуальних документів, представництво інтересів клієнтів у судах усіх інстанцій.',
+            proj1_title: 'Договірна та судова практика',
+            proj1_desc: 'Комплексний правовий супровід комерційних угод, аудит контрактів та успішне представництво інтересів клієнтів у господарських і цивільних судах.',
+            proj1_link: 'Юридичне портфоліо',
+            proj2_title: 'Офісні та HR-процеси (Німеччина)',
+            proj2_desc: 'Практичне опанування стандартів німецького кадрового діловодства, обліку робочого часу, розрахунку заробітної плати та цифрової офісної комунікації.',
+            proj2_link: 'Digitale Westfälische / Практика',
+            proj3_title: 'Сертифікація з тестування ПЗ',
+            proj3_desc: 'Навчання контролю якості програмного забезпечення (QA): проєктування тест-кейсів, баг-трекінг, аналіз вимог та перевірка користувацьких сценаріїв.',
+            proj3_link: 'Сертифікат QA (2022)',
+            proj4_title: 'Визнання дипломів у Німеччині (ZAB)',
+            proj4_desc: 'Офіційне підтвердження відповідності дипломів бакалавра та спеціаліста права німецькій університетській освіті (Zeugnisbewertung).',
+            proj4_link: 'Офіційний документ ZAB',
+            edu1_title: 'Одеський державний університет внутрішніх справ',
+            edu1_desc: 'Спеціаліст і бакалавр права · 2008 (визнано ZAB у Німеччині)',
+            edu2_title: 'Digitale Westfälische & VHS Hanau',
+            edu2_desc: 'Перекваліфікація: Офіс/HR/Зарплата · 2026–2027; telc Deutsch B2 Beruf · 2026; Сертифікат тестувальника ПЗ · 2022',
+            contacts_info: 'Ханау, Німеччина · Email: lawyer1605@outlook.com · Готовий до роботи в офісі та гібридному форматі.',
+            footer_copy: '© 2026 Yehor Stiahin',
+            footer_note: 'Дякую за увагу — буду радий знайомству.'
+          },
+          skills: [
+            'Договірне право',
+            'Правовий аудит',
+            'Кадрове діловодство',
+            'Розрахунок зарплати',
+            'Тестування ПЗ (QA)',
+            'MS Office 365 & Excel',
+            'Німецька · B2 Beruf',
+            'Українська та Російська · Рідна'
+          ]
+        },
+        ru: {
+          fields: {
+            hero_badge: 'ПРОФЕССИОНАЛЬНЫЙ ПРОФИЛЬ',
+            hero_name: 'Егор Стягин',
+            hero_role: 'Юрист (15 лет опыта) / Специалист по офисному администрированию, HR и расчёту зарплаты',
+            hero_location: 'Ханау, Германия',
+            hero_email: CANONICAL_EMAIL,
+            hero_link: CANONICAL_LINKEDIN,
+            hero_status: 'Открыт к предложениям',
+            about_text: 'Юрист с 15-летним опытом работы (договорная практика, правовая документация, представительство в судах) и официальным признанием диплома в Германии (Zeugnisbewertung ZAB). Дополнительно сертифицирован в тестировании ПО, владею немецким языком на уровне B2 Beruf (telc) и прохожу переквалификацию по офисному администрированию, HR и расчёту зарплаты в Digitale Westfälische. Сочетаю юридическую точность, системный подход и уверенное владение современными цифровыми офисными инструментами.',
+            stat1_num: '15+',
+            stat1_desc: 'лет опыта в юриспруденции',
+            stat2_num: 'B2',
+            stat2_desc: 'немецкий язык Beruf',
+            stat3_num: '3',
+            stat3_desc: 'направления: право, HR, QA',
+            stat4_num: '100%',
+            stat4_desc: 'точность и соблюдение сроков',
+            exp1_period: '2026 — сейчас',
+            exp1_title: 'Повышение квалификации: офисное управление, HR и расчёт зарплаты',
+            exp1_company: 'Digitale Westfälische · Германия',
+            exp1_desc: 'Освоение немецких офисных процессов, кадрового делопроизводства, расчёта заработной платы (Lohn- und Gehaltsabrechnung), а также практическая работа в MS Office 365, Outlook и Trello.',
+            exp2_period: '2008 — 2023',
+            exp2_title: 'Юрист / Ведущий юрисконсульт',
+            exp2_company: 'Юридическая практика · Одесса, Украина',
+            exp2_desc: '15 лет правового сопровождения бизнеса и граждан: разработка и экспертиза договоров, подготовка процессуальных документов, представительство интересов клиентов в судах всех инстанций.',
+            proj1_title: 'Договорная и судебная практика',
+            proj1_desc: 'Комплексное правовое сопровождение коммерческих сделок, аудит контрактов и успешное представительство интересов клиентов в хозяйственных и гражданских судах.',
+            proj1_link: 'Юридическое портфолио',
+            proj2_title: 'Офисные и HR-процессы (Германия)',
+            proj2_desc: 'Практическое освоение стандартов немецкого кадрового делопроизводства, учёта рабочего времени, расчёта зарплаты и цифровой офисной коммуникации.',
+            proj2_link: 'Digitale Westfälische / Практика',
+            proj3_title: 'Сертификация по тестированию ПО',
+            proj3_desc: 'Обучение контролю качества программного обеспечения (QA): проектирование тест-кейсов, баг-трекинг, анализ требований и проверка пользовательских сценариев.',
+            proj3_link: 'Сертификат QA (2022)',
+            proj4_title: 'Признание дипломов в Германии (ZAB)',
+            proj4_desc: 'Официальное подтверждение соответствия дипломов бакалавра и специалиста права немецкому университетскому образованию (Zeugnisbewertung).',
+            proj4_link: 'Официальный документ ZAB',
+            edu1_title: 'Одесский государственный университет внутренних дел',
+            edu1_desc: 'Специалист и бакалавр права · 2008 (признано ZAB в Германии)',
+            edu2_title: 'Digitale Westfälische & VHS Hanau',
+            edu2_desc: 'Переквалификация: Офис/HR/Зарплата · 2026–2027; telc Deutsch B2 Beruf · 2026; Сертификат тестировщика ПО · 2022',
+            contacts_info: 'Ханау, Германия · Email: lawyer1605@outlook.com · Готов к работе в офисе и гибридном формате.',
+            footer_copy: '© 2026 Yehor Stiahin',
+            footer_note: 'Спасибо за внимание — буду рад знакомству.'
+          },
+          skills: [
+            'Договорное право',
+            'Правовой аудит',
+            'Кадровое делопроизводство',
+            'Расчёт зарплаты',
+            'Тестирование ПО (QA)',
+            'MS Office 365 & Excel',
+            'Немецкий · B2 Beruf',
+            'Украинский и Русский · Родной'
+          ]
+        }
+      };
+
+      function cloneDefaultData() {
+        return JSON.parse(JSON.stringify(DEFAULT_CONTENT));
+      }
+
+      let isEditMode = false;
+      let isTranslating = false;
+
+      let state = {
+        activeLang: 'de',
+        dirtyLang: null,
+        dirtyKeys: [],
+        dirtySkills: false,
+        content: cloneDefaultData(),
+        theme: 'light',
+        paletteIndex: 0,
+        photoData: '',
+        photoZoom: 100
+      };
+
+      const toastEl = document.getElementById('toast');
+      const saveStatusEl = document.getElementById('saveStatus');
+      const statusSpinnerEl = document.getElementById('statusSpinner');
+      const syncTransBtn = document.getElementById('syncTransBtn');
+
+      function t(key) {
+        return (UI_STRINGS[state.activeLang] && UI_STRINGS[state.activeLang][key]) || UI_STRINGS.de[key] || key;
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0');
+        clearTimeout(toastEl._timer);
+        toastEl._timer = setTimeout(() => {
+          toastEl.classList.add('opacity-0');
+        }, 2600);
+      }
+
+      function syncSharedContactStorage() {
+        try {
+          const curFields = state.content[state.activeLang]?.fields || {};
+          const shared = {
+            email: normalizeEmail(curFields.hero_email),
+            linkedin: normalizeUrl(curFields.hero_link),
+            updatedAt: Date.now()
+          };
+          localStorage.setItem(SHARED_PROFILE_KEY, JSON.stringify(shared));
+        } catch (e) {}
+      }
+
+      function applySharedContactStorage() {
+        try {
+          const raw = localStorage.getItem(SHARED_PROFILE_KEY);
+          if (!raw) return;
+          const shared = JSON.parse(raw);
+          if (shared && typeof shared === 'object') {
+            SUPPORTED_LANGS.forEach(l => {
+              if (state.content[l] && state.content[l].fields) {
+                if (shared.email) state.content[l].fields.hero_email = normalizeEmail(shared.email);
+                if (shared.linkedin) state.content[l].fields.hero_link = normalizeUrl(shared.linkedin);
+              }
+            });
+          }
+        } catch (e) {}
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          syncSharedContactStorage();
+        } catch (e) {
+          console.warn('localStorage error:', e);
+        }
+      }
+
+      function markSaved() {
+        saveStatusEl.textContent = t('saving');
+        persistState();
+        setTimeout(() => {
+          if (!isTranslating) {
+            saveStatusEl.textContent = t('saved');
+          }
+        }, 250);
+      }
+
+      function updateSyncButtonVisibility() {
+        if (state.dirtyLang && (state.dirtyKeys.length > 0 || state.dirtySkills)) {
+          syncTransBtn.classList.remove('hidden');
+        } else {
+          syncTransBtn.classList.add('hidden');
+        }
+      }
+
+      function applyUILanguage() {
+        const lang = state.activeLang;
+        document.documentElement.lang = lang === 'ua' ? 'uk' : lang;
+
+        document.getElementById('ui_brandTitle').textContent = t('brandTitle');
+        if (!isTranslating) {
+          saveStatusEl.textContent = t('saved');
+        }
+        document.getElementById('ui_syncBtn').textContent = t('syncBtn');
+        document.getElementById('ui_themeBtn').textContent = t('themeBtn');
+        document.getElementById('ui_colorBtn').textContent = t('colorBtn');
+        document.getElementById('editBtnText').textContent = isEditMode ? t('editDone') : t('editBtn');
+        document.getElementById('ui_printBtn').textContent = t('printBtn');
+        document.getElementById('ui_contentsTitle').textContent = t('contentsTitle');
+        document.getElementById('ui_navAbout').textContent = t('navAbout');
+        document.getElementById('ui_navExp').textContent = t('navExp');
+        document.getElementById('ui_navSkills').textContent = t('navSkills');
+        document.getElementById('ui_navProjects').textContent = t('navProjects');
+        document.getElementById('ui_navEdu').textContent = t('navEdu');
+        document.getElementById('ui_navContacts').textContent = t('navContacts');
+        document.getElementById('ui_portfolioNavLabel').textContent = t('portfolioNavLabel');
+        document.getElementById('ui_cardNavLabel').textContent = t('cardNavLabel');
+        document.getElementById('ui_contactsPortfolioBtn').textContent = `${t('portfolioNavLabel')} ↗`;
+        document.getElementById('ui_contactsCardBtn').textContent = `${t('cardNavLabel')} ↗`;
+        document.getElementById('ui_sidebarHint').textContent = t('sidebarHint');
+        document.getElementById('ui_resetBtn').textContent = t('resetBtn');
+        document.getElementById('photoPlaceholder').textContent = t('photoPlaceholder');
+        document.getElementById('ui_addPhotoBtn').textContent = t('addPhotoBtn');
+        document.getElementById('ui_adjustPhotoBtn').textContent = t('adjustPhotoBtn');
+        document.getElementById('ui_aboutKicker').textContent = t('aboutKicker');
+        document.getElementById('ui_aboutHeading').textContent = t('aboutHeading');
+        document.getElementById('ui_metricsKicker').textContent = t('metricsKicker');
+        document.getElementById('ui_expKicker').textContent = t('expKicker');
+        document.getElementById('ui_expHeading').textContent = t('expHeading');
+        document.getElementById('ui_expSubtitle').textContent = t('expSubtitle');
+        document.getElementById('ui_skillsKicker').textContent = t('skillsKicker');
+        document.getElementById('ui_skillsHeading').textContent = t('skillsHeading');
+        document.getElementById('ui_skillsSubtitle').textContent = t('skillsSubtitle');
+        document.getElementById('newSkillInput').placeholder = t('newSkillPlaceholder');
+        document.getElementById('ui_addSkillBtn').textContent = t('addSkillBtn');
+        document.getElementById('ui_projectsKicker').textContent = t('projectsKicker');
+        document.getElementById('ui_projectsHeading').textContent = t('projectsHeading');
+        document.getElementById('ui_filterAll').textContent = t('filterAll');
+        document.getElementById('ui_filterWork').textContent = t('filterWork');
+        document.getElementById('ui_filterPersonal').textContent = t('filterPersonal');
+        document.querySelectorAll('.ui-tag-work').forEach(el => el.textContent = t('tagWork'));
+        document.querySelectorAll('.ui-tag-personal').forEach(el => el.textContent = t('tagPersonal'));
+        document.getElementById('ui_eduKicker').textContent = t('eduKicker');
+        document.getElementById('ui_eduHeading').textContent = t('eduHeading');
+        document.getElementById('ui_contactsKicker').textContent = t('contactsKicker');
+        document.getElementById('ui_copyEmailBtn').textContent = t('copyEmailBtn');
+        document.getElementById('ui_photoModalTitle').textContent = t('photoModalTitle');
+        document.getElementById('ui_photoModalDesc').textContent = t('photoModalDesc');
+        document.getElementById('ui_zoomWord').textContent = t('zoomWord');
+        document.getElementById('ui_removePhotoBtn').textContent = t('removePhotoBtn');
+        document.getElementById('ui_doneBtn').textContent = t('doneBtn');
+
+        document.querySelectorAll('.lang-tab').forEach(btn => {
+          const btnLang = btn.dataset.lang;
+          if (btnLang === lang) {
+            btn.classList.add('btn-primary');
+            btn.classList.remove('text-[var(--text-muted)]');
+          } else {
+            btn.classList.remove('btn-primary');
+            btn.classList.add('text-[var(--text-muted)]');
+          }
+        });
+      }
+
+      function renderActiveLanguageContent() {
+        applyUILanguage();
+        SUPPORTED_LANGS.forEach(l => {
+          if (state.content[l] && state.content[l].fields) {
+            state.content[l].fields.hero_email = normalizeEmail(state.content[l].fields.hero_email);
+            state.content[l].fields.hero_link = normalizeUrl(state.content[l].fields.hero_link);
+          }
+        });
+        const langData = state.content[state.activeLang] || DEFAULT_CONTENT[state.activeLang];
+
+        document.querySelectorAll('.editable-field').forEach(el => {
+          const key = el.dataset.key;
+          if (key && langData.fields[key] !== undefined) {
+            el.textContent = langData.fields[key];
+          }
+        });
+
+        const cvSuffix = `#lang=${state.activeLang}`;
+        const rawCvEmail = normalizeEmail(langData.fields.hero_email);
+        const rawCvLink = normalizeUrl(langData.fields.hero_link);
+        const emailEl = document.getElementById('cvEmailLink');
+        const linkEl = document.getElementById('cvLinkedinLink');
+        const pfEl = document.getElementById('cvPortfolioLink');
+        const cardEl = document.getElementById('cvCardLink');
+        const contactsPfEl = document.getElementById('contactsPortfolioBtn');
+        const contactsCardEl = document.getElementById('contactsCardBtn');
+
+        if (emailEl) emailEl.href = `mailto:${rawCvEmail}`;
+        if (linkEl) linkEl.href = rawCvLink;
+        if (pfEl) pfEl.href = `${PORTFOLIO_FILE}${cvSuffix}`;
+        if (cardEl) cardEl.href = `${CARD_FILE}${cvSuffix}`;
+        if (contactsPfEl) contactsPfEl.href = `${PORTFOLIO_FILE}${cvSuffix}`;
+        if (contactsCardEl) contactsCardEl.href = `${CARD_FILE}${cvSuffix}`;
+
+        ['proj1PortfolioAnchor', 'proj2PortfolioAnchor', 'proj3PortfolioAnchor', 'proj4PortfolioAnchor'].forEach(id => {
+          const anchor = document.getElementById(id);
+          if (anchor) anchor.href = `${PORTFOLIO_FILE}${cvSuffix}`;
+        });
+
+        renderSkills();
+        updateSyncButtonVisibility();
+      }
+
+      function renderSkills() {
+        const container = document.getElementById('skillsContainer');
+        container.innerHTML = '';
+        const skillsList = (state.content[state.activeLang] && state.content[state.activeLang].skills) || [];
+
+        skillsList.forEach((skill, idx) => {
+          const chip = document.createElement('span');
+          chip.className = 'surface-subtle px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium inline-flex items-center gap-2 transition-all';
+
+          const textSpan = document.createElement('span');
+          textSpan.textContent = skill;
+          chip.appendChild(textSpan);
+
+          if (isEditMode) {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.innerHTML = '&times;';
+            delBtn.className = 'w-4 h-4 rounded-full bg-black/10 hover:bg-red-500 hover:text-white flex items-center justify-center text-xs leading-none cursor-pointer';
+            delBtn.addEventListener('click', () => {
+              state.content[state.activeLang].skills.splice(idx, 1);
+              state.dirtyLang = state.activeLang;
+              state.dirtySkills = true;
+              renderSkills();
+              updateSyncButtonVisibility();
+              markSaved();
+            });
+            chip.appendChild(delBtn);
+          }
+
+          container.appendChild(chip);
+        });
+      }
+
+      async function syncTranslationsFromSource(sourceLang) {
+        if (isTranslating) return;
+        const keysToTranslate = [...new Set(state.dirtyKeys)];
+        const includeSkills = state.dirtySkills;
+
+        if (keysToTranslate.length === 0 && !includeSkills) return;
+
+        const targetLangs = SUPPORTED_LANGS.filter(l => l !== sourceLang);
+        const sourceData = state.content[sourceLang];
+
+        const payloadData = { fields: {} };
+        keysToTranslate.forEach(k => {
+          payloadData.fields[k] = sourceData.fields[k];
+        });
+        if (includeSkills) {
+          payloadData.skills = sourceData.skills;
+        }
+
+        isTranslating = true;
+        statusSpinnerEl.classList.remove('hidden');
+        saveStatusEl.textContent = t('translating');
+        syncTransBtn.disabled = true;
+        syncTransBtn.classList.add('opacity-60');
+
+        const langNames = { de: 'German', en: 'English', ua: 'Ukrainian', ru: 'Russian' };
+
+        const systemPrompt = `You are a professional executive resume translator specializing in German, English, Ukrainian, and Russian HR, legal, and office administration terminology.
+Translate the provided resume fields and/or skills array from ${langNames[sourceLang]} into ${targetLangs.map(l => `${l} (${langNames[l]})`).join(', ')}.
+CRITICAL RULES:
+- Use authentic, idiomatic CV phrasing appropriate for each target language (not word-for-word literal translation).
+- Preserve official German domain terms accurately across languages (e.g., "Zeugnisbewertung", "ZAB", "telc Deutsch B2 Beruf", "Lohn- und Gehaltsabrechnung", "Digitale Westfälische").
+- For proper names: use "Yehor Stiahin" in German (de) and English (en), "Єгор Стягін" in Ukrainian (ua), and "Егор Стягин" in Russian (ru) unless the user explicitly changed the person's name to another individual.
+- Return ONLY valid JSON matching the exact schema requested with top-level keys: ${targetLangs.map(l => `"${l}"`).join(', ')}.`;
+
+        const properties = {};
+        targetLangs.forEach(tLang => {
+          const fieldProps = {};
+          keysToTranslate.forEach(k => { fieldProps[k] = { type: 'STRING' }; });
+          const langObjProps = {};
+          if (keysToTranslate.length > 0) {
+            langObjProps.fields = { type: 'OBJECT', properties: fieldProps, required: keysToTranslate };
+          }
+          if (includeSkills) {
+            langObjProps.skills = { type: 'ARRAY', items: { type: 'STRING' } };
+          }
+          properties[tLang] = { type: 'OBJECT', properties: langObjProps, required: Object.keys(langObjProps) };
+        });
+
+        const apiPayload = {
+          contents: [{ parts: [{ text: `Translate this JSON from ${langNames[sourceLang]} into ${targetLangs.map(l => `${l} (${langNames[l]})`).join(', ')}:\n${JSON.stringify(payloadData)}` }] }],
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: { type: 'OBJECT', properties: properties, required: targetLangs }
+          }
+        };
+
+        const apiKey = '';
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        let success = false;
+        const delays = [1000, 2000, 4000];
+
+        for (let attempt = 0; attempt <= delays.length; attempt++) {
+          try {
+            const response = await fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(apiPayload)
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const result = await response.json();
+            const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!rawText) throw new Error('Empty response');
+            const translatedObj = JSON.parse(rawText);
+
+            targetLangs.forEach(tLang => {
+              if (translatedObj[tLang]) {
+                if (translatedObj[tLang].fields) {
+                  Object.entries(translatedObj[tLang].fields).forEach(([k, val]) => {
+                    if (typeof val === 'string' && val.trim()) {
+                      state.content[tLang].fields[k] = val.trim();
+                    }
+                  });
+                }
+                if (includeSkills && Array.isArray(translatedObj[tLang].skills)) {
+                  state.content[tLang].skills = translatedObj[tLang].skills;
+                }
+              }
+            });
+            success = true;
+            break;
+          } catch (err) {
+            if (attempt < delays.length) await new Promise(res => setTimeout(res, delays[attempt]));
+          }
+        }
+
+        isTranslating = false;
+        statusSpinnerEl.classList.add('hidden');
+        syncTransBtn.disabled = false;
+        syncTransBtn.classList.remove('opacity-60');
+
+        if (success) {
+          state.dirtyLang = null;
+          state.dirtyKeys = [];
+          state.dirtySkills = false;
+          persistState();
+          renderActiveLanguageContent();
+          saveStatusEl.textContent = t('translated');
+          showToast(t('translated'));
+        } else {
+          persistState();
+          saveStatusEl.textContent = t('translateErr');
+          showToast(t('translateErr'));
+        }
+        updateSyncButtonVisibility();
+      }
+
+      document.querySelectorAll('.lang-tab').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const nextLang = btn.dataset.lang;
+          if (!nextLang || !SUPPORTED_LANGS.includes(nextLang) || nextLang === state.activeLang) return;
+          const prevLang = state.activeLang;
+          const hadEditsInPrevLang = state.dirtyLang === prevLang && (state.dirtyKeys.length > 0 || state.dirtySkills);
+          state.activeLang = nextLang;
+          persistState();
+          renderActiveLanguageContent();
+          if (hadEditsInPrevLang) await syncTranslationsFromSource(prevLang);
+        });
+      });
+
+      syncTransBtn.addEventListener('click', async () => {
+        if (state.dirtyLang) await syncTranslationsFromSource(state.dirtyLang);
+      });
+
+      const editBtn = document.getElementById('editBtn');
+      const editBtnText = document.getElementById('editBtnText');
+      const addSkillForm = document.getElementById('addSkillForm');
+
+      [document.getElementById('cvEmailLink'), document.getElementById('cvLinkedinLink')].forEach(anchor => {
+        if (!anchor) return;
+        anchor.addEventListener('click', (e) => {
+          if (isEditMode) e.preventDefault();
+        });
+      });
+
+      editBtn.addEventListener('click', async () => {
+        isEditMode = !isEditMode;
+        document.body.classList.toggle('edit-mode', isEditMode);
+        document.querySelectorAll('.editable-field').forEach(el => {
+          el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+        });
+
+        if (isEditMode) {
+          editBtnText.textContent = t('editDone');
+          editBtn.classList.add('btn-primary');
+          editBtn.classList.remove('surface-card');
+          addSkillForm.classList.remove('hidden');
+          showToast(t('toastEditOn'));
+          renderSkills();
+        } else {
+          editBtnText.textContent = t('editBtn');
+          editBtn.classList.remove('btn-primary');
+          editBtn.classList.add('surface-card');
+          addSkillForm.classList.add('hidden');
+          renderSkills();
+          markSaved();
+          if (state.dirtyLang === state.activeLang && (state.dirtyKeys.length > 0 || state.dirtySkills)) {
+            await syncTranslationsFromSource(state.activeLang);
+          }
+        }
+      });
+
+      document.querySelectorAll('.editable-field').forEach(el => {
+        el.addEventListener('input', () => {
+          const key = el.dataset.key;
+          if (!key) return;
+          const lang = state.activeLang;
+          const rawVal = el.textContent.trim();
+          state.content[lang].fields[key] = rawVal;
+
+          if (key === 'hero_email' || key === 'hero_link') {
+            SUPPORTED_LANGS.forEach(l => {
+              state.content[l].fields[key] = rawVal;
+            });
+            if (key === 'hero_email') {
+              const emailEl = document.getElementById('cvEmailLink');
+              if (emailEl) emailEl.href = `mailto:${normalizeEmail(rawVal)}`;
+            }
+            if (key === 'hero_link') {
+              const linkEl = document.getElementById('cvLinkedinLink');
+              if (linkEl) linkEl.href = normalizeUrl(rawVal);
+            }
+          } else {
+            if (state.dirtyLang && state.dirtyLang !== lang) {
+              state.dirtyKeys = [];
+              state.dirtySkills = false;
+            }
+            state.dirtyLang = lang;
+            if (!state.dirtyKeys.includes(key)) state.dirtyKeys.push(key);
+          }
+
+          updateSyncButtonVisibility();
+          markSaved();
+        });
+      });
+
+      document.getElementById('addSkillBtn').addEventListener('click', () => {
+        const input = document.getElementById('newSkillInput');
+        const val = input.value.trim();
+        if (val) {
+          const lang = state.activeLang;
+          state.content[lang].skills.push(val);
+          input.value = '';
+          state.dirtyLang = lang;
+          state.dirtySkills = true;
+          renderSkills();
+          updateSyncButtonVisibility();
+          markSaved();
+        }
+      });
+
+      document.getElementById('newSkillInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('addSkillBtn').click();
+        }
+      });
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        const isDark = document.body.classList.toggle('dark-theme');
+        state.theme = isDark ? 'dark' : 'light';
+        markSaved();
+      });
+
+      document.getElementById('colorBtn').addEventListener('click', () => {
+        state.paletteIndex = (state.paletteIndex + 1) % PALETTES.length;
+        document.body.setAttribute('data-palette', PALETTES[state.paletteIndex]);
+        markSaved();
+      });
+
+      document.getElementById('printBtn').addEventListener('click', () => {
+        if (isEditMode) editBtn.click();
+        window.print();
+      });
+
+      function applyPhotoState() {
+        const img = document.getElementById('profilePhoto');
+        const placeholder = document.getElementById('photoPlaceholder');
+        const zoomRange = document.getElementById('photoZoomRange');
+        const zoomLabel = document.getElementById('zoomLabel');
+
+        zoomRange.value = state.photoZoom || 100;
+        zoomLabel.textContent = `${state.photoZoom || 100}%`;
+
+        if (state.photoData) {
+          img.src = state.photoData;
+          img.style.transform = `scale(${(state.photoZoom || 100) / 100})`;
+          img.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+        } else {
+          img.src = '';
+          img.classList.add('hidden');
+          placeholder.classList.remove('hidden');
+        }
+      }
+
+      document.getElementById('photoInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.photoData = reader.result;
+          state.photoZoom = 100;
+          applyPhotoState();
+          markSaved();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      const photoModal = document.getElementById('photoModal');
+      document.getElementById('photoAdjustBtn').addEventListener('click', () => {
+        if (!state.photoData) {
+          document.getElementById('photoInput').click();
+          return;
+        }
+        photoModal.classList.remove('hidden');
+      });
+
+      document.getElementById('closePhotoModalBtn').addEventListener('click', () => photoModal.classList.add('hidden'));
+      document.getElementById('photoZoomRange').addEventListener('input', (e) => {
+        state.photoZoom = Number(e.target.value);
+        applyPhotoState();
+        markSaved();
+      });
+      document.getElementById('removePhotoBtn').addEventListener('click', () => {
+        state.photoData = '';
+        state.photoZoom = 100;
+        applyPhotoState();
+        markSaved();
+        photoModal.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('btn-primary');
+            b.classList.add('surface-card', 'text-[var(--text-muted)]');
+          });
+          btn.classList.add('btn-primary');
+          btn.classList.remove('surface-card', 'text-[var(--text-muted)]');
+
+          document.querySelectorAll('.project-card').forEach(card => {
+            const cat = card.dataset.category;
+            card.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+          });
+        });
+      });
+
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        const emailText = document.querySelector('[data-key="hero_email"]').textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(emailText).catch(() => {});
+        } else {
+          const tempInput = document.createElement('input');
+          tempInput.value = emailText;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+        }
+        showToast(`${t('toastCopied')}${emailText}`);
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(SHARED_PROFILE_KEY);
+        state.content = cloneDefaultData();
+        state.dirtyLang = null;
+        state.dirtyKeys = [];
+        state.dirtySkills = false;
+        state.photoData = '';
+        state.photoZoom = 100;
+        persistState();
+        applyPhotoState();
+        renderActiveLanguageContent();
+        showToast(t('toastReset'));
+      });
+
+      function init() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = { ...state, ...parsed };
+            if (!state.content || !state.content.de || !state.content.en || !state.content.ua || !state.content.ru) {
+              state.content = cloneDefaultData();
+            }
+            if (!SUPPORTED_LANGS.includes(state.activeLang)) state.activeLang = 'de';
+          }
+        } catch (e) {}
+
+        applySharedContactStorage();
+
+        const hashMatch = window.location.hash.match(/lang=(de|en|ua|ru)/i);
+        if (hashMatch && hashMatch[1]) {
+          state.activeLang = hashMatch[1].toLowerCase();
+        }
+
+        if (state.theme === 'dark') document.body.classList.add('dark-theme');
+        document.body.setAttribute('data-palette', PALETTES[state.paletteIndex] || 'emerald');
+
+        applyPhotoState();
+        renderActiveLanguageContent();
+      }
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === SHARED_PROFILE_KEY) {
+          applySharedContactStorage();
+          renderActiveLanguageContent();
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        const m = window.location.hash.match(/lang=(de|en|ua|ru)/i);
+        if (m && m[1] && SUPPORTED_LANGS.includes(m[1].toLowerCase())) {
+          state.activeLang = m[1].toLowerCase();
+          persistState();
+          renderActiveLanguageContent();
+        }
+      });
+
+      init();
+    })();
+  </script>
+</body>
+</html>
