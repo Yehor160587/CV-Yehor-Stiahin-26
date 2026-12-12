@@ -262,8 +262,8 @@
             <div class="flex flex-col items-center shrink-0">
               <div class="relative w-36 h-36 sm:w-40 sm:h-40 rounded-full border border-white/25 p-1.5 flex items-center justify-center">
                 <div id="photoContainer" class="w-full h-full rounded-full border border-white/15 bg-white/[0.04] overflow-hidden flex items-center justify-center relative">
-                  <img id="profilePhoto" src="" alt="Foto" class="hidden w-full h-full object-cover">
-                  <span id="photoPlaceholder" class="text-xs tracking-wider uppercase text-white/75 font-medium text-center px-2">
+                  <img id="profilePhoto" src="Foto.jpg" alt="Foto" class="w-full h-full object-cover">
+                  <span id="photoPlaceholder" class="text-xs tracking-wider uppercase text-white/75 font-medium text-center px-2 hidden">
                     IHR FOTO
                   </span>
                 </div>
@@ -1580,9 +1580,9 @@ CRITICAL RULES:
           img.classList.remove('hidden');
           placeholder.classList.add('hidden');
         } else {
-          img.src = '';
-          img.classList.add('hidden');
-          placeholder.classList.remove('hidden');
+          img.src = 'Foto.jpg';
+          img.classList.remove('hidden');
+          placeholder.classList.add('hidden');
         }
       }
 
