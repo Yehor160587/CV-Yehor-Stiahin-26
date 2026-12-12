@@ -1,5 +1,11 @@
 # Yehor Stiahin — Lebenslauf, Portfolio & Digitale Visitenkarte
 
+<div align="center">
+  <img src="Foto.jpg" alt="Yehor Stiahin" width="160" style="border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.15);" />
+</div>
+
+<br>
+
 Willkommen in meinem Repository! Hier finden Sie meinen interaktiven Web-Lebenslauf, mein Portfolio sowie meine digitale Visitenkarte.
 
 ### 🔗 [👉 Hier geht's zur Live-Ansicht (Interaktives CV)](https://yehor160587.github.io/CV-Yehor-Stiahin-26/)
