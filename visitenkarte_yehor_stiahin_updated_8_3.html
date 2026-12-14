@@ -360,6 +360,9 @@
       const CANONICAL_LINKEDIN = 'https://www.linkedin.com/in/yehor-stiahin-7018862a8';
       const CANONICAL_EMAIL = 'lawyer1605@outlook.com';
 
+      /* Базовый публичный адрес GitHub Pages */
+      const SITE_BASE_URL = 'https://yehor160587.github.io/CV-Yehor-Stiahin-26/';
+
       const UI_I18N = {
         de: {
           title: 'Digitale Visitenkarte — Yehor Stiahin / Егор Стягин',
@@ -680,6 +683,8 @@
         return cardState.qrTarget === 'portfolio' ? buildTargetPortfolioHref() : buildTargetResumeHref();
       }
 
+      /* Ключевое исправление: всегда возвращаем публичный https-адрес,
+         даже если файл открыт локально (file://) */
       function toAbsoluteHref(hrefValue) {
         if (!hrefValue) return '';
         if (/^(https?:\/\/|mailto:)/i.test(hrefValue)) {
@@ -689,8 +694,12 @@
           if (window.location && /^https?:$/i.test(window.location.protocol)) {
             return new URL(hrefValue, window.location.href).href;
           }
-        } catch (err) {}
-        return hrefValue;
+          const clean = hrefValue.replace(/^\.\//, '');
+          return new URL(clean, SITE_BASE_URL).href;
+        } catch (err) {
+          const clean = (hrefValue || '').replace(/^\.\//, '');
+          return `${SITE_BASE_URL}${clean}`;
+        }
       }
 
       function buildQrPayload(hrefValue) {
