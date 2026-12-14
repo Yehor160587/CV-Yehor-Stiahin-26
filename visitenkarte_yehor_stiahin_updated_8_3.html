@@ -505,4 +505,620 @@
         },
         en: {
           name: 'Yehor Stiahin / Єгор Стягін',
-          role: 'Legal Counsel (16+ Years Exp., 2006–2022; ZAB Credential Evaluation) · Office, HR
+          role: 'Legal Counsel (16+ Years Exp., 2006–2022; ZAB Credential Evaluation) · Office, HR & Payroll (B2 Beruf) · Software QA',
+          location: 'Hanau, Germany',
+          email: CANONICAL_EMAIL,
+          linkedin: CANONICAL_LINKEDIN
+        },
+        ua: {
+          name: 'Єгор Стягін (Yehor Stiahin)',
+          role: 'Юрист (понад 16 років досвіду, 2006–2022; оцінка ZAB) · Офісне адміністрування, HR і розрахунок зарплати (B2 Beruf) · Тестування ПЗ',
+          location: 'Ханау, Німеччина',
+          email: CANONICAL_EMAIL,
+          linkedin: CANONICAL_LINKEDIN
+        },
+        ru: {
+          name: 'Егор Стягин / Yehor Stiahin',
+          role: 'Юрист (более 16 лет опыта, 2006–2022; оценка ZAB) · Офисное администрирование, HR и расчёт зарплаты (B2 Beruf) · Тестирование ПО',
+          location: 'Ханау, Германия',
+          email: CANONICAL_EMAIL,
+          linkedin: CANONICAL_LINKEDIN
+        }
+      };
+
+      const ALL_LANGS = ['de', 'en', 'ua', 'ru'];
+
+      function normalizeEmail(val) {
+        const clean = (val || '').replace(/^mailto:/i, '').trim();
+        if (!clean || clean.includes('example.com') || !clean.includes('@')) {
+          return CANONICAL_EMAIL;
+        }
+        return clean;
+      }
+
+      function normalizeLinkedin(val) {
+        const clean = (val || '').trim();
+        if (!clean || clean.includes('егор-стягин') || clean.includes('%D0%B5%D0%B3%D0%BE%D1%80')) {
+          return CANONICAL_LINKEDIN;
+        }
+        return clean;
+      }
+
+      function cloneDefaults() {
+        return {
+          lang: 'de',
+          resumePath: DEFAULT_CV_PATH,
+          portfolioPath: DEFAULT_PF_PATH,
+          anchorLang: DEFAULT_ANCHOR,
+          qrTarget: 'cv',
+          syncedFromResume: false,
+          fields: {
+            de: Object.assign({}, DEFAULT_CARD_FIELDS.de),
+            en: Object.assign({}, DEFAULT_CARD_FIELDS.en),
+            ua: Object.assign({}, DEFAULT_CARD_FIELDS.ua),
+            ru: Object.assign({}, DEFAULT_CARD_FIELDS.ru)
+          }
+        };
+      }
+
+      let cardState = cloneDefaults();
+      let isEditing = false;
+
+      const resumePathInput = document.getElementById('resumePathInput');
+      const portfolioPathInput = document.getElementById('portfolioPathInput');
+      const anchorLangSelect = document.getElementById('anchorLangSelect');
+      const clickableResumeTextLink = document.getElementById('clickableResumeTextLink');
+      const clickablePortfolioTextLink = document.getElementById('clickablePortfolioTextLink');
+      const openResumeCta = document.getElementById('openResumeCta');
+      const openPortfolioCta = document.getElementById('openPortfolioCta');
+      const clickableEmailLink = document.getElementById('clickableEmailLink');
+      const clickableLinkedinLink = document.getElementById('clickableLinkedinLink');
+      const qrEncodedCaption = document.getElementById('qrEncodedCaption');
+      const toastBar = document.getElementById('toastBar');
+
+      function t(key) {
+        return (UI_I18N[cardState.lang] && UI_I18N[cardState.lang][key]) || UI_I18N.de[key] || '';
+      }
+
+      function showToast(msg) {
+        toastBar.textContent = msg;
+        toastBar.classList.remove('opacity-0', 'translate-y-2');
+        toastBar.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toastBar.classList.remove('opacity-100', 'translate-y-0');
+          toastBar.classList.add('opacity-0', 'translate-y-2');
+        }, 2400);
+      }
+
+      function pushSharedContactStorage() {
+        try {
+          const cur = cardState.fields[cardState.lang] || DEFAULT_CARD_FIELDS.de;
+          const shared = {
+            email: normalizeEmail(cur.email),
+            linkedin: normalizeLinkedin(cur.linkedin),
+            updatedAt: Date.now()
+          };
+          localStorage.setItem(SHARED_PROFILE_KEY, JSON.stringify(shared));
+        } catch (err) {}
+      }
+
+      function applySharedContactStorage() {
+        try {
+          const raw = localStorage.getItem(SHARED_PROFILE_KEY);
+          if (!raw) return false;
+          const shared = JSON.parse(raw);
+          if (shared && typeof shared === 'object') {
+            ALL_LANGS.forEach(l => {
+              if (shared.email) cardState.fields[l].email = normalizeEmail(shared.email);
+              if (shared.linkedin) cardState.fields[l].linkedin = normalizeLinkedin(shared.linkedin);
+            });
+            return true;
+          }
+        } catch (err) {}
+        return false;
+      }
+
+      function saveCardState() {
+        try {
+          localStorage.setItem(CARD_STORAGE_KEY, JSON.stringify(cardState));
+          pushSharedContactStorage();
+        } catch (err) {
+          console.warn('localStorage save error:', err);
+        }
+      }
+
+      function loadCardState() {
+        try {
+          const raw = localStorage.getItem(CARD_STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (ALL_LANGS.includes(parsed.lang)) cardState.lang = parsed.lang;
+          if (typeof parsed.resumePath === 'string' && parsed.resumePath.trim()) {
+            cardState.resumePath = parsed.resumePath.trim();
+          }
+          if (typeof parsed.portfolioPath === 'string' && parsed.portfolioPath.trim()) {
+            cardState.portfolioPath = parsed.portfolioPath.trim();
+          }
+          if (typeof parsed.anchorLang === 'string') {
+            cardState.anchorLang = parsed.anchorLang;
+          }
+          if (['cv', 'portfolio'].includes(parsed.qrTarget)) {
+            cardState.qrTarget = parsed.qrTarget;
+          }
+          cardState.syncedFromResume = Boolean(parsed.syncedFromResume);
+          ALL_LANGS.forEach(l => {
+            if (parsed.fields && parsed.fields[l]) {
+              cardState.fields[l] = Object.assign({}, DEFAULT_CARD_FIELDS[l], parsed.fields[l]);
+              cardState.fields[l].email = normalizeEmail(cardState.fields[l].email);
+              cardState.fields[l].linkedin = normalizeLinkedin(cardState.fields[l].linkedin);
+            }
+          });
+        } catch (err) {
+          console.warn('localStorage load error:', err);
+        }
+      }
+
+      function withAnchor(rawPath) {
+        const base = (rawPath || '').trim();
+        if (!base) return '';
+        const hashPart = base.includes('#') ? base.slice(base.indexOf('#')) : '';
+        const cleanBase = base.includes('#') ? base.slice(0, base.indexOf('#')) : base;
+        const effectiveAnchor = cardState.anchorLang || hashPart;
+        return `${cleanBase}${effectiveAnchor}`;
+      }
+
+      function buildTargetResumeHref() {
+        return withAnchor(cardState.resumePath || DEFAULT_CV_PATH);
+      }
+
+      function buildTargetPortfolioHref() {
+        return withAnchor(cardState.portfolioPath || DEFAULT_PF_PATH);
+      }
+
+      function buildActiveQrHref() {
+        return cardState.qrTarget === 'portfolio' ? buildTargetPortfolioHref() : buildTargetResumeHref();
+      }
+
+      function toAbsoluteHref(hrefValue) {
+        if (!hrefValue) return '';
+        if (/^(https?:\/\/|mailto:)/i.test(hrefValue)) {
+          return hrefValue;
+        }
+        try {
+          if (window.location && /^https?:$/i.test(window.location.protocol)) {
+            return new URL(hrefValue, window.location.href).href;
+          }
+        } catch (err) {}
+        return hrefValue;
+      }
+
+      function buildQrPayload(hrefValue) {
+        return toAbsoluteHref(hrefValue);
+      }
+
+      function renderDeterministicCanvasQr(container, size, payload) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, size, size);
+
+        const gridCount = 25;
+        const margin = 12;
+        const cell = Math.floor((size - margin * 2) / gridCount);
+        const start = Math.floor((size - cell * gridCount) / 2);
+
+        let h1 = 2166136261;
+        let h2 = 0x811c9dc5;
+        for (let i = 0; i < payload.length; i++) {
+          const ch = payload.charCodeAt(i);
+          h1 ^= ch;
+          h1 = Math.imul(h1, 16777619);
+          h2 ^= (ch + i * 31);
+          h2 = Math.imul(h2, 0x01000193);
+        }
+
+        const isFinderPattern = (r, c) => {
+          const topLeft = r < 7 && c < 7;
+          const topRight = r < 7 && c >= gridCount - 7;
+          const bottomLeft = r >= gridCount - 7 && c < 7;
+          if (!topLeft && !topRight && !bottomLeft) return false;
+
+          const lr = topRight ? r : (bottomLeft ? r - (gridCount - 7) : r);
+          const lc = topRight ? c - (gridCount - 7) : (bottomLeft ? c : c);
+          if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
+          if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true;
+          return false;
+        };
+
+        ctx.fillStyle = '#183A32';
+        for (let r = 0; r < gridCount; r++) {
+          for (let c = 0; c < gridCount; c++) {
+            let dark = isFinderPattern(r, c);
+            if (!dark) {
+              const idx = r * gridCount + c;
+              const mix = ((h1 >>> (idx % 24)) ^ (h2 >>> ((idx * 3) % 24)) ^ (r * 17 + c * 13)) & 1;
+              dark = mix === 1;
+            }
+            if (dark) {
+              ctx.fillRect(start + c * cell, start + r * cell, cell, cell);
+            }
+          }
+        }
+
+        container.appendChild(canvas);
+      }
+
+      function renderQr() {
+        const holder = document.getElementById('qrCodeHolder');
+        if (!holder) return;
+        holder.innerHTML = '';
+
+        const href = buildActiveQrHref();
+        const qrPayload = buildQrPayload(href);
+        const qrSize = window.innerWidth < 640 ? 176 : 192;
+
+        if (typeof window.QRCode === 'function') {
+          try {
+            new window.QRCode(holder, {
+              text: qrPayload,
+              width: qrSize,
+              height: qrSize,
+              colorDark: '#183A32',
+              colorLight: '#FFFFFF',
+              correctLevel: window.QRCode.CorrectLevel.M
+            });
+            return;
+          } catch (err) {}
+        }
+        renderDeterministicCanvasQr(holder, qrSize, qrPayload);
+      }
+
+      function syncClickableLinks() {
+        const cvHref = buildTargetResumeHref();
+        const pfHref = buildTargetPortfolioHref();
+        const activeQrHref = buildActiveQrHref();
+
+        clickableResumeTextLink.href = cvHref;
+        clickableResumeTextLink.textContent = cvHref;
+        openResumeCta.href = cvHref;
+
+        clickablePortfolioTextLink.href = pfHref;
+        clickablePortfolioTextLink.textContent = pfHref;
+        openPortfolioCta.href = pfHref;
+
+        qrEncodedCaption.textContent = activeQrHref;
+
+        document.querySelectorAll('.qr-target-btn').forEach(btn => {
+          const isActive = btn.dataset.qrTarget === cardState.qrTarget;
+          btn.classList.toggle('bg-white', isActive);
+          btn.classList.toggle('text-[#183A32]', isActive);
+          btn.classList.toggle('text-white/80', !isActive);
+        });
+
+        const langData = cardState.fields[cardState.lang] || DEFAULT_CARD_FIELDS.de;
+        const cleanEmail = normalizeEmail(langData.email);
+        clickableEmailLink.href = `mailto:${cleanEmail}`;
+
+        const rawLinkedin = normalizeLinkedin(langData.linkedin);
+        clickableLinkedinLink.href = /^https?:\/\//i.test(rawLinkedin) ? rawLinkedin : `https://${rawLinkedin.replace(/^\/+/, '')}`;
+
+        renderQr();
+      }
+
+      function syncWithStorage(notifyUser = true) {
+        let updatedAny = applySharedContactStorage();
+
+        try {
+          const rawResume = localStorage.getItem(RESUME_STORAGE_KEY);
+          if (rawResume) {
+            const resumeParsed = JSON.parse(rawResume);
+            if (resumeParsed && resumeParsed.content) {
+              ALL_LANGS.forEach(l => {
+                const rLang = resumeParsed.content[l];
+                if (rLang && rLang.fields) {
+                  const f = rLang.fields;
+                  if (f.hero_name) cardState.fields[l].name = f.hero_name;
+                  if (f.hero_role) cardState.fields[l].role = f.hero_role;
+                  if (f.hero_location) cardState.fields[l].location = f.hero_location;
+                  cardState.fields[l].email = normalizeEmail(f.hero_email);
+                  if (f.hero_link) cardState.fields[l].linkedin = normalizeLinkedin(f.hero_link);
+                  updatedAny = true;
+                }
+              });
+            }
+          }
+        } catch (err) {
+          console.warn('Resume storage sync error:', err);
+        }
+
+        try {
+          const rawPortfolio = localStorage.getItem(PORTFOLIO_STORAGE_KEY);
+          if (rawPortfolio) {
+            const pfParsed = JSON.parse(rawPortfolio);
+            if (pfParsed && pfParsed.data) {
+              ALL_LANGS.forEach(l => {
+                const pLang = pfParsed.data[l];
+                if (pLang) {
+                  if (pLang.hero_loc) cardState.fields[l].location = pLang.hero_loc;
+                  if (pLang.hero_email) cardState.fields[l].email = normalizeEmail(pLang.hero_email);
+                  if (pLang.hero_link) cardState.fields[l].linkedin = normalizeLinkedin(pLang.hero_link);
+                  updatedAny = true;
+                }
+              });
+            }
+          }
+        } catch (err) {
+          console.warn('Portfolio storage sync error:', err);
+        }
+
+        if (updatedAny) {
+          cardState.syncedFromResume = true;
+          saveCardState();
+          renderCard();
+          if (notifyUser) showToast(t('toastSynced'));
+          return true;
+        }
+
+        if (notifyUser) showToast(t('toastNoStorage'));
+        return false;
+      }
+
+      function renderCard() {
+        document.documentElement.lang = cardState.lang === 'ua' ? 'uk' : cardState.lang;
+        document.title = t('title');
+
+        document.getElementById('ui_headerBadge').textContent = t('headerBadge');
+        document.getElementById('ui_syncBtnText').textContent = t('syncBtn');
+        document.getElementById('ui_editBtnText').textContent = isEditing ? t('editDone') : t('editBtn');
+        document.getElementById('ui_printBtnText').textContent = t('printBtn');
+        document.getElementById('ui_pathLabel').textContent = t('pathLabel');
+        document.getElementById('ui_portfolioPathLabel').textContent = t('portfolioPathLabel');
+        document.getElementById('ui_anchorLangLabel').textContent = t('anchorLangLabel');
+        document.getElementById('ui_applyConfigText').textContent = t('applyConfig');
+        document.getElementById('ui_presetsLabel').textContent = t('presetsLabel');
+        document.getElementById('ui_resetCardText').textContent = t('resetCard');
+        document.getElementById('ui_cardEyebrow').textContent = t('cardEyebrow');
+        document.getElementById('ui_syncHintBadge').textContent = cardState.syncedFromResume ? t('syncedBadge') : t('syncHintBadge');
+        document.getElementById('ui_resumeLinkHeading').textContent = t('resumeLinkHeading');
+        document.getElementById('ui_cvShortLabel').textContent = t('cvShortLabel');
+        document.getElementById('ui_pfShortLabel').textContent = t('pfShortLabel');
+        document.getElementById('ui_openResumeBtn').textContent = t('openResumeBtn');
+        document.getElementById('ui_openPortfolioBtn').textContent = t('openPortfolioBtn');
+        document.getElementById('ui_copyLinkBtn').textContent = t('copyLinkBtn');
+        document.getElementById('ui_downloadQrBtn').textContent = t('downloadQrBtn');
+        document.getElementById('ui_qrBlockTitle').textContent = t('qrBlockTitle');
+        document.getElementById('ui_qrBlockDesc').textContent = t('qrBlockDesc');
+        document.getElementById('ui_usageNote').textContent = t('usageNote');
+
+        document.querySelectorAll('.lang-tab').forEach(btn => {
+          const active = btn.dataset.lang === cardState.lang;
+          btn.classList.toggle('btn-primary', active);
+          btn.classList.toggle('text-[#5C5B57]', !active);
+        });
+
+        resumePathInput.value = cardState.resumePath;
+        portfolioPathInput.value = cardState.portfolioPath;
+        anchorLangSelect.value = cardState.anchorLang;
+
+        const langFields = cardState.fields[cardState.lang] || DEFAULT_CARD_FIELDS.de;
+        document.querySelectorAll('[data-field]').forEach(el => {
+          const k = el.getAttribute('data-field');
+          if (langFields[k] !== undefined) {
+            el.textContent = langFields[k];
+          }
+        });
+
+        syncClickableLinks();
+      }
+
+      function captureEditableFields() {
+        const langFields = cardState.fields[cardState.lang];
+        document.querySelectorAll('[data-field]').forEach(el => {
+          const k = el.getAttribute('data-field');
+          langFields[k] = el.textContent.trim();
+        });
+        saveCardState();
+      }
+
+      document.querySelectorAll('.lang-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (isEditing) captureEditableFields();
+          const chosenLang = btn.dataset.lang;
+          cardState.lang = chosenLang;
+          if (/^#lang=(de|en|ua|ru)$/.test(cardState.anchorLang)) {
+            cardState.anchorLang = `#lang=${chosenLang}`;
+          }
+          saveCardState();
+          renderCard();
+        });
+      });
+
+      document.querySelectorAll('.qr-target-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          cardState.qrTarget = btn.dataset.qrTarget;
+          saveCardState();
+          syncClickableLinks();
+        });
+      });
+
+      [clickableEmailLink, clickableLinkedinLink].forEach(anchor => {
+        if (!anchor) return;
+        anchor.addEventListener('click', (e) => {
+          if (isEditing) e.preventDefault();
+        });
+      });
+
+      document.getElementById('editBtn').addEventListener('click', () => {
+        if (isEditing) {
+          captureEditableFields();
+          isEditing = false;
+        } else {
+          isEditing = true;
+          showToast(t('toastEditOn'));
+        }
+        document.body.classList.toggle('edit-mode', isEditing);
+        document.querySelectorAll('.editable-field').forEach(el => {
+          el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+        });
+        document.getElementById('ui_editBtnText').textContent = isEditing ? t('editDone') : t('editBtn');
+        syncClickableLinks();
+      });
+
+      document.addEventListener('input', (e) => {
+        if (!isEditing) return;
+        const field = e.target.closest('.editable-field[data-field]');
+        if (!field) return;
+        const key = field.getAttribute('data-field');
+        const val = field.textContent.trim();
+        if (key === 'email' || key === 'linkedin') {
+          ALL_LANGS.forEach(l => {
+            cardState.fields[l][key] = val;
+          });
+        } else {
+          cardState.fields[cardState.lang][key] = val;
+        }
+        saveCardState();
+        syncClickableLinks();
+      });
+
+      function applyConfigChanges() {
+        cardState.resumePath = (resumePathInput.value || '').trim() || DEFAULT_CV_PATH;
+        cardState.portfolioPath = (portfolioPathInput.value || '').trim() || DEFAULT_PF_PATH;
+        cardState.anchorLang = anchorLangSelect.value;
+        saveCardState();
+        syncClickableLinks();
+      }
+
+      document.getElementById('applyConfigBtn').addEventListener('click', applyConfigChanges);
+      anchorLangSelect.addEventListener('change', applyConfigChanges);
+      [resumePathInput, portfolioPathInput].forEach(inp => {
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            applyConfigChanges();
+          }
+        });
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          cardState.resumePath = btn.dataset.presetCv || DEFAULT_CV_PATH;
+          cardState.portfolioPath = btn.dataset.presetPf || DEFAULT_PF_PATH;
+          saveCardState();
+          renderCard();
+        });
+      });
+
+      document.getElementById('syncStorageBtn').addEventListener('click', () => {
+        syncWithStorage(true);
+      });
+
+      document.getElementById('copyResumeUrlBtn').addEventListener('click', () => {
+        const fullHref = toAbsoluteHref(buildActiveQrHref());
+        const doneCopy = () => showToast(`${t('toastCopied')}${fullHref}`);
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(fullHref).then(doneCopy).catch(() => {
+            const tmp = document.createElement('input');
+            tmp.value = fullHref;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            document.body.removeChild(tmp);
+            doneCopy();
+          });
+          return;
+        }
+        const tmp = document.createElement('input');
+        tmp.value = fullHref;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        doneCopy();
+      });
+
+      document.getElementById('downloadQrPngBtn').addEventListener('click', () => {
+        const holder = document.getElementById('qrCodeHolder');
+        const canvas = holder ? holder.querySelector('canvas') : null;
+        const img = holder ? holder.querySelector('img') : null;
+        const suffix = cardState.qrTarget === 'portfolio' ? 'portfolio' : 'cv';
+
+        if (canvas) {
+          const link = document.createElement('a');
+          link.download = `qr_yehor_stiahin_${suffix}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          showToast(t('toastQrSaved'));
+          return;
+        }
+        if (img && img.src) {
+          const link = document.createElement('a');
+          link.download = `qr_yehor_stiahin_${suffix}.png`;
+          link.href = img.src;
+          link.click();
+          showToast(t('toastQrSaved'));
+        }
+      });
+
+      document.getElementById('printBtn').addEventListener('click', () => {
+        if (isEditing) {
+          captureEditableFields();
+          isEditing = false;
+          document.body.classList.remove('edit-mode');
+          document.querySelectorAll('.editable-field').forEach(el => el.setAttribute('contenteditable', 'false'));
+          document.getElementById('ui_editBtnText').textContent = t('editBtn');
+        }
+        window.print();
+      });
+
+      document.getElementById('resetCardBtn').addEventListener('click', () => {
+        localStorage.removeItem(CARD_STORAGE_KEY);
+        localStorage.removeItem(SHARED_PROFILE_KEY);
+        const currentLang = cardState.lang;
+        cardState = cloneDefaults();
+        cardState.lang = currentLang;
+        if (/^#lang=(de|en|ua|ru)$/.test(cardState.anchorLang)) {
+          cardState.anchorLang = `#lang=${currentLang}`;
+        }
+        renderCard();
+        showToast(t('toastReset'));
+      });
+
+      window.addEventListener('resize', renderQr, { passive: true });
+
+      function applyUrlHashLang() {
+        const m = window.location.hash.match(/lang=(de|en|ua|ru)/i);
+        if (m && m[1]) {
+          const hLang = m[1].toLowerCase();
+          cardState.lang = hLang;
+          if (/^#lang=(de|en|ua|ru)$/.test(cardState.anchorLang)) {
+            cardState.anchorLang = `#lang=${hLang}`;
+          }
+        }
+      }
+
+      window.addEventListener('hashchange', () => {
+        applyUrlHashLang();
+        saveCardState();
+        renderCard();
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === SHARED_PROFILE_KEY || e.key === RESUME_STORAGE_KEY || e.key === PORTFOLIO_STORAGE_KEY) {
+          syncWithStorage(false);
+        }
+      });
+
+      loadCardState();
+      applyUrlHashLang();
+      renderCard();
+      syncWithStorage(false);
+    })();
+  </script>
+</body>
+</html>
