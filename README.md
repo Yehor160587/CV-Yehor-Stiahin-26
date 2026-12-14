@@ -16,7 +16,18 @@ Willkommen in meinem Repository! Hier finden Sie meinen interaktiven Web-Lebensl
 
 Ich verbinde **15 Jahre juristische Berufserfahrung** mit einer aktuellen Weiterbildung im Bereich **Büro- und Personalsachbearbeitung mit digitalen und KI-Kompetenzen** (inklusive **DATEV**, Büromanagement, Personalwesen und Praxisprojekten) in Deutschland sowie **Deutschkenntnissen auf B2-Niveau** (*Deutsch-Test für den Beruf*). Ergänzt wird mein Profil durch Grundlagen in **Software-Qualitätssicherung (QA)** und **Java**.
 
+Meine juristische Ausbildung wurde **2025 durch die ZAB** (Zentralstelle für ausländisches Bildungswesen) offiziell bewertet:
+* **Berufsfachschulebene** — Diplom „Junior Specialist (Juryst)“, 2006
+* **Teile eines Bachelorstudiums** — Bakalavr Prava (2008) und Diplom Juryst / Staatsrecht (2009, Fernstudium)
+
 Mit Standort in **Hanau (Rhein-Main-Gebiet)** stehe ich für analytische Präzision, strukturierte Dokumenten- und Vertragsprüfung, zuverlässige Prozessabwicklung und eine schnelle Einarbeitung in digitale Büro- und Personalprozesse.
+
+## 🎓 Ausbildung & ZAB-Bewertung
+
+* **Odeskyj derzhavnyj universytet vnutrishnikh sprav** — Diplom Juryst (Staatsrecht), 2009 (Fernstudium); ZAB: **Teile eines Bachelorstudiums**
+* **Odeskyj jurydycnyj instytut Charkivskoho nacionalnoho universytetu vnutrishnikh sprav** — Bakalavr Prava, 2008 (Fernstudium); ZAB: **Teile eines Bachelorstudiums**
+* **Odeskyj derzhavnyj tekhnikum ekonomiky ta menedzhmentu torhivli** — Molodshyj spetsialist (Juryst), 2006 (Vollzeit); ZAB: **Berufsfachschulebene**
+* **Digitale Westfälische & VHS Hanau** — Weiterbildung: Büro-/Personalmanagement & Lohnbuchhaltung, 2026–2027; telc Deutsch B2 Beruf (2026)
 
 ## 📂 Inhalt des Repositories
 
