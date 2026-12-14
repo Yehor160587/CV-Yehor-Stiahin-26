@@ -14,7 +14,7 @@ Willkommen in meinem Repository! Hier finden Sie meinen interaktiven Web-Lebensl
 
 ## 👨‍💼 Über mich & Profil
 
-Ich verbinde **15 Jahre juristische Berufserfahrung** mit einer aktuellen Weiterbildung im Bereich **Büro- und Personalsachbearbeitung mit digitalen und KI-Kompetenzen** (inklusive **DATEV**, Büromanagement, Personalwesen und Praxisprojekten) in Deutschland sowie **Deutschkenntnissen auf B2-Niveau** (*Deutsch-Test für den Beruf*). Ergänzt wird mein Profil durch Grundlagen in **Software-Qualitätssicherung (QA)** und **Java**.
+Ich verbinde **über 16 Jahre juristische Berufserfahrung** mit einer aktuellen Weiterbildung im Bereich **Büro- und Personalsachbearbeitung mit digitalen und KI-Kompetenzen** (inklusive **DATEV**, Büromanagement, Personalwesen und Praxisprojekten) in Deutschland sowie **Deutschkenntnissen auf B2-Niveau** (*Deutsch-Test für den Beruf*). Ergänzt wird mein Profil durch Grundlagen in **Software-Qualitätssicherung (QA)** und **Java**.
 
 Meine juristische Ausbildung wurde **2025 durch die ZAB** (Zentralstelle für ausländisches Bildungswesen) offiziell bewertet:
 * **Berufsfachschulebene** — Diplom „Junior Specialist (Juryst)“, 2006
