@@ -128,7 +128,6 @@
 
   <div class="main-wrapper max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
 
-    <!-- Верхняя панель управления -->
     <header class="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <span class="w-8 h-8 rounded-lg btn-primary flex items-center justify-center font-serif-display font-bold text-sm shadow-xs">
@@ -140,7 +139,6 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Вкладки языков: DE / EN / UA / RU (DE по умолчанию) -->
         <div role="tablist" aria-label="Sprache / Language" class="inline-flex items-center p-0.5 rounded-full subtle-surface">
           <button type="button" data-lang="de" class="lang-tab px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer">DE</button>
           <button type="button" data-lang="en" class="lang-tab px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer">EN</button>
@@ -165,7 +163,6 @@
       </div>
     </header>
 
-    <!-- Панель настройки ссылки на резюме, портфолио и языкового якоря -->
     <section id="linkConfigBox" class="no-print card-surface rounded-3xl p-4 sm:p-5 mb-6 shadow-[0_4px_20px_rgb(0,0,0,0.02)]">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
         <div class="md:col-span-4">
@@ -202,7 +199,6 @@
         </div>
       </div>
 
-      <!-- Быстрые пресеты путей и выбор цели QR-кода -->
       <div class="mt-3 pt-3 border-t border-[#E6E1D6] flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C5B57]">
         <div class="flex flex-wrap items-center gap-1.5">
           <span id="ui_presetsLabel" class="font-medium">Schnellwahl:</span>
@@ -217,14 +213,11 @@
       </div>
     </section>
 
-    <!-- Основная визитная карточка -->
     <main class="card-surface rounded-[28px] overflow-hidden shadow-[0_12px_32px_rgba(24,58,50,0.08)]">
       <div class="grid grid-cols-1 md:grid-cols-12">
 
-        <!-- Левая колонка: профиль, контакты и кликабельные ссылки -->
         <section class="md:col-span-7 p-6 sm:p-8 lg:p-9 flex flex-col justify-between">
           <div>
-            <!-- Монограммный блок YS -->
             <div class="flex items-center gap-4 mb-5">
               <div class="w-14 h-14 rounded-2xl btn-primary flex items-center justify-center font-serif-display text-xl font-bold tracking-wide shrink-0 shadow-xs">
                 YS
@@ -244,10 +237,9 @@
             </h1>
 
             <p data-field="role" class="editable-field text-sm sm:text-[15px] font-medium text-[#5C5B57] leading-relaxed mb-6">
-              Jurist (15 Jahre Erfahrung, ZAB Zeugnisbewertung) · Büro-, HR- &amp; Lohnbuchhaltung (B2 Beruf) · Software-QA
+              Jurist (über 16 Jahre Erfahrung, 2006–2022; ZAB-Zeugnisbewertung) · Büro-, HR- &amp; Lohnbuchhaltung (B2 Beruf) · Software-QA
             </p>
 
-            <!-- Контактные данные с живыми кликабельными ссылками -->
             <div class="border-t border-[#E6E1D6] pt-5 space-y-3 text-sm">
               <div class="flex items-start gap-3">
                 <span class="text-[#A0523B] font-semibold w-5 shrink-0" aria-hidden="true">📍</span>
@@ -270,7 +262,6 @@
             </div>
           </div>
 
-          <!-- Прямые кликабельные ссылки на резюме и портфолио -->
           <div class="mt-7 pt-5 border-t border-[#E6E1D6]">
             <div id="ui_resumeLinkHeading" class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#5C5B57] mb-2">
               DIREKTLINKS · LEBENSLAUF &amp; PORTFOLIO
@@ -292,13 +283,11 @@
             </div>
 
             <div class="no-print flex flex-wrap items-center gap-2">
-              <!-- Главная кликабельная кнопка-ссылка на резюме -->
               <a id="openResumeCta" href="./CV_yehor_stiahin_updated_7_3.html#lang=de" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold btn-accent inline-flex items-center gap-1.5 shadow-xs">
                 <span id="ui_openResumeBtn">Lebenslauf öffnen</span>
                 <span aria-hidden="true">↗</span>
               </a>
 
-              <!-- Вторая кликабельная кнопка-ссылка на портфолио -->
               <a id="openPortfolioCta" href="./portfolio_yehor_stiahin_updated_6_3.html#lang=de" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold btn-primary inline-flex items-center gap-1.5 shadow-xs">
                 <span id="ui_openPortfolioBtn">Portfolio öffnen</span>
                 <span aria-hidden="true">↗</span>
@@ -315,7 +304,6 @@
           </div>
         </section>
 
-        <!-- Правая колонка: изумрудный блок с чётким QR-кодом -->
         <section class="primary-panel md:col-span-5 p-6 sm:p-8 flex flex-col items-center justify-center text-center">
           <div id="ui_qrBlockTitle" class="text-[11px] font-bold uppercase tracking-[0.15em] text-[#E5A488] mb-2">
             QR-CODE · MOBILER ZUGRIFF
@@ -325,7 +313,6 @@
             Mit der Smartphone-Kamera scannen, um den gewählten Link direkt auf dem Mobilgerät zu öffnen.
           </p>
 
-          <!-- Переключатель цели QR-кода: резюме или портфолио -->
           <div class="no-print inline-flex items-center p-0.5 rounded-full bg-white/10 border border-white/15 mb-4 text-[11px]">
             <button type="button" id="qrTargetCvBtn" data-qr-target="cv" class="qr-target-btn px-3 py-1 rounded-full font-semibold bg-white text-[#183A32] cursor-pointer transition-colors">
               CV
@@ -347,7 +334,6 @@
       </div>
     </main>
 
-    <!-- Примечание по использованию с Anschreiben -->
     <aside class="mt-5 card-surface rounded-2xl p-4 sm:p-5 text-xs text-[#5C5B57] leading-relaxed">
       <div class="flex items-start gap-2.5">
         <span class="text-[#A0523B] font-bold shrink-0 mt-0.5" aria-hidden="true">ℹ</span>
@@ -359,14 +345,13 @@
 
   </div>
 
-  <!-- Тост-уведомление -->
   <div id="toastBar" class="no-print fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-2xl text-xs font-medium btn-primary shadow-lg"></div>
 
   <script>
     (function () {
-      const CARD_STORAGE_KEY = 'visitenkarte_yehor_stiahin_card_v3';
-      const RESUME_STORAGE_KEY = 'yehor_stiahin_resume_multilang_v5';
-      const PORTFOLIO_STORAGE_KEY = 'yehor_stiahin_portfolio_4langs_v3';
+      const CARD_STORAGE_KEY = 'visitenkarte_yehor_stiahin_card_v4';
+      const RESUME_STORAGE_KEY = 'yehor_stiahin_resume_multilang_v7';
+      const PORTFOLIO_STORAGE_KEY = 'yehor_stiahin_portfolio_4langs_v4';
       const SHARED_PROFILE_KEY = 'yehor_stiahin_shared_profile_v1';
 
       const DEFAULT_CV_PATH = './CV_yehor_stiahin_updated_7_3.html';
@@ -513,28 +498,28 @@
       const DEFAULT_CARD_FIELDS = {
         de: {
           name: 'Yehor Stiahin / Єгор Стягін',
-          role: 'Jurist (15 Jahre Erfahrung, ZAB Zeugnisbewertung) · Büro-, HR- & Lohnbuchhaltung (B2 Beruf) · Software-QA',
+          role: 'Jurist (über 16 Jahre Erfahrung, 2006–2022; ZAB-Zeugnisbewertung) · Büro-, HR- & Lohnbuchhaltung (B2 Beruf) · Software-QA',
           location: 'Hanau, Deutschland',
           email: CANONICAL_EMAIL,
           linkedin: CANONICAL_LINKEDIN
         },
         en: {
           name: 'Yehor Stiahin / Єгор Стягін',
-          role: 'Legal Counsel (15 Yrs Exp., ZAB Statement of Comparability) · Office, HR & Payroll (B2 Beruf) · Software QA',
+          role: 'Legal Counsel (16+ Years Exp., 2006–2022; ZAB Credential Evaluation) · Office, HR & Payroll (B2 Beruf) · Software QA',
           location: 'Hanau, Germany',
           email: CANONICAL_EMAIL,
           linkedin: CANONICAL_LINKEDIN
         },
         ua: {
           name: 'Єгор Стягін (Yehor Stiahin)',
-          role: 'Юрист (15 років досвіду, визнання ZAB) · Офісне адміністрування, HR і розрахунок зарплати (B2 Beruf) · Тестування ПЗ',
+          role: 'Юрист (понад 16 років досвіду, 2006–2022; оцінка ZAB) · Офісне адміністрування, HR і розрахунок зарплати (B2 Beruf) · Тестування ПЗ',
           location: 'Ханау, Німеччина',
           email: CANONICAL_EMAIL,
           linkedin: CANONICAL_LINKEDIN
         },
         ru: {
           name: 'Егор Стягин / Yehor Stiahin',
-          role: 'Юрист (15 лет опыта, признание ZAB) · Офисное администрирование, HR и расчёт зарплаты (B2 Beruf) · Тестирование ПО',
+          role: 'Юрист (более 16 лет опыта, 2006–2022; оценка ZAB) · Офисное администрирование, HR и расчёт зарплаты (B2 Beruf) · Тестирование ПО',
           location: 'Ханау, Германия',
           email: CANONICAL_EMAIL,
           linkedin: CANONICAL_LINKEDIN
@@ -703,9 +688,7 @@
           if (window.location && /^https?:$/i.test(window.location.protocol)) {
             return new URL(hrefValue, window.location.href).href;
           }
-        } catch (err) {
-          // Fallback к исходному значению
-        }
+        } catch (err) {}
         return hrefValue;
       }
 
@@ -784,9 +767,7 @@
               correctLevel: window.QRCode.CorrectLevel.M
             });
             return;
-          } catch (err) {
-            // Переходим к автономному отрисовщику
-          }
+          } catch (err) {}
         }
         renderDeterministicCanvasQr(holder, qrSize, qrPayload);
       }
