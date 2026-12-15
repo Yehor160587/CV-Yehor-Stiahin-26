@@ -326,7 +326,7 @@
             <div id="qrCodeHolder" class="w-44 h-44 sm:w-48 sm:h-48 flex items-center justify-center"></div>
           </div>
 
-          <div id="qrEncodedCaption" class="mt-4 text-[11px] font-mono text-white/75 max-w-[240px] break-all">
+          <a id="qrEncodedCaption" target="_blank" rel="noopener noreferrer" class="mt-4 text-[11px] font-mono text-white/75 hover:text-white underline max-w-[240px] break-all">
             ./CV_yehor_stiahin_updated_7_3.html#lang=de
           </div>
         </section>
@@ -354,8 +354,9 @@
       const PORTFOLIO_STORAGE_KEY = 'yehor_stiahin_portfolio_4langs_v4';
       const SHARED_PROFILE_KEY = 'yehor_stiahin_shared_profile_v1';
 
-      const DEFAULT_CV_PATH = './CV_yehor_stiahin_updated_7_3.html';
-      const DEFAULT_PF_PATH = './portfolio_yehor_stiahin_updated_6_3.html';
+      const PUBLIC_BASE = 'https://yehor160587.github.io/CV-Yehor-Stiahin-26/';
+      const DEFAULT_CV_PATH = PUBLIC_BASE + 'CV_yehor_stiahin_updated_7_3.html';
+      const DEFAULT_PF_PATH = PUBLIC_BASE + 'portfolio_yehor_stiahin_updated_6_3.html';
       const DEFAULT_ANCHOR = '#lang=de';
       const CANONICAL_LINKEDIN = 'https://www.linkedin.com/in/yehor-stiahin-7018862a8';
       const CANONICAL_EMAIL = 'lawyer1605@outlook.com';
