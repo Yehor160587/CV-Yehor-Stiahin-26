@@ -326,8 +326,7 @@
             <div id="qrCodeHolder" class="w-44 h-44 sm:w-48 sm:h-48 flex items-center justify-center"></div>
           </div>
 
-          <a id="qrEncodedCaption" target="_blank" rel="noopener noreferrer" class="mt-4 text-[11px] font-mono text-white/75 hover:text-white underline max-w-[240px] break-all">
-            ./CV_yehor_stiahin_updated_7_3.html#lang=de
+          <a id="qrEncodedCaption" target="_blank" rel="noopener noreferrer" class="mt-4 text-[10px] font-mono text-white/75 hover:text-white underline max-w-[280px] whitespace-nowrap overflow-hidden text-ellipsis">
           </div>
         </section>
 
@@ -800,7 +799,9 @@
         clickablePortfolioTextLink.textContent = pfHref;
         openPortfolioCta.href = pfHref;
 
-        qrEncodedCaption.textContent = activeQrHref;
+        const shortUrl = 'yehor160587.github.io/CV-Yehor-Stiahin-26/';
+        qrEncodedCaption.textContent = shortUrl;
+        qrEncodedCaption.href = 'https://' + shortUrl;
 
         document.querySelectorAll('.qr-target-btn').forEach(btn => {
           const isActive = btn.dataset.qrTarget === cardState.qrTarget;
